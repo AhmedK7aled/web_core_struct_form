@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خصائص الـ form | نماذج HTML</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page-progress"></div>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">H</div>
+    HTML Forms
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="elements.html">العناصر الأساسية</a></li>
+    <li><a href="attributes.html" class="active">خصائص الـ form</a></li>
+    <li><a href="input-types.html">أنواع الـ input</a></li>
+    <li><a href="data-flow.html">تدفق البيانات</a></li>
+    <li><a href="interactive.html">أمثلة تفاعلية</a></li>
+  </ul>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html">الرئيسية</a>
+    <span class="sep">›</span>
+    <span class="current">خصائص الـ form</span>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-number">4.1.1</div>
+    <div class="hero-badge">الدرس الثاني</div>
+    <h1>خصائص عنصر &lt;form&gt;</h1>
+    <p>
+      فهم الخصائص الثلاث الرئيسية: <code>method</code>، <code>action</code>، و<code>target</code>
+      مع أمثلة حية توضح الفرق بين GET وPOST وكيفية توجيه البيانات.
+    </p>
+  </div>
+
+  <section class="section">
+
+    <!-- Overview info box -->
+    <div class="info-box note" style="margin-bottom:2rem;">
+      <span class="icon">⚙️</span>
+      <p>
+        <strong>ثلاث خصائص رئيسية:</strong>
+        عنصر <code>&lt;form&gt;</code> يملك ثلاث خصائص أساسية تتحكم في <em>كيفية</em> إرسال البيانات
+        (<strong>method</strong>)، <em>وإلى أين</em> تذهب (<strong>action</strong>)،
+        <em>وأين</em> تظهر الاستجابة (<strong>target</strong>).
+      </p>
+    </div>
+
+    <!-- ══ 1. METHOD ══ -->
+    <div class="element-block" id="method">
+      <div class="element-header">
+        <span class="element-tag-badge">method</span>
+        <h2>1. خاصية METHOD</h2>
+      </div>
+      <div class="element-body">
+        <p>
+          تحدد <strong>طريقة إرسال البيانات</strong> من المتصفح إلى الخادم.
+          هناك طريقتان فقط: <code>GET</code> و<code>POST</code>.
+          إذا لم تُحدد، يُستخدم <code>GET</code> كقيمة افتراضية.
+        </p>
+
+        <p style="margin:1rem 0 0.5rem;">مثال: إذا أدخل المستخدم هذه البيانات:</p>
+        <div class="code-block" style="margin-bottom:1rem;">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">البيانات الخام</span>
+          </div>
+          <pre>username = Sally Strongarm
+email    = strongarm@example.com</pre>
+        </div>
+
+        <p>بعد التشفير تصبح:</p>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">URL Encoding</span>
+          </div>
+          <pre>username=Sally%20Strongarm&amp;email=strongarm%40example.com</pre>
+        </div>
+
+        <!-- GET vs POST comparison -->
+        <div class="method-compare" style="margin-top:2rem;">
+          <div class="method-card get">
+            <span class="method-tag get">GET</span>
+            <h3>طريقة GET</h3>
+            <ul>
+              <li>البيانات تظهر في URL</li>
+              <li>مناسبة للبحث والفلترة</li>
+              <li>يمكن حفظ الرابط في المفضلة</li>
+              <li>محدودية في حجم البيانات</li>
+              <li>غير مناسبة لكلمات المرور</li>
+            </ul>
+          </div>
+          <div class="method-card post">
+            <span class="method-tag post">POST</span>
+            <h3>طريقة POST</h3>
+            <ul>
+              <li>البيانات مخفية في جسم الطلب</li>
+              <li>مناسبة للنماذج الحساسة</li>
+              <li>لا يمكن حفظها في المفضلة</li>
+              <li>لا حد تقريباً في حجم البيانات</li>
+              <li>آمنة لكلمات المرور والملفات</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Live GET demo -->
+        <div style="margin-top:2rem;">
+          <h4 style="font-size:0.95rem;font-weight:700;margin-bottom:1rem;color:var(--accent-cyan);">
+            🔴 تجربة حية — شاهد كيف يبني GET الـ URL
+          </h4>
+          <div style="background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;">
+            <form id="getMethodDemo" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;" onsubmit="return false;">
+              <div>
+                <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:0.3rem;">اسم المستخدم:</label>
+                <input class="form-control" type="text" data-field="username" placeholder="Sally Strongarm" value="أحمد علي">
+              </div>
+              <div>
+                <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:0.3rem;">البحث:</label>
+                <input class="form-control" type="text" data-field="query" placeholder="HTML Forms" value="نماذج HTML">
+              </div>
+            </form>
+            <div>
+              <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;letter-spacing:1px;">رابط GET المُشكَّل:</span>
+              <div id="encodedUrl" style="margin-top:0.4rem;font-family:var(--font-code);font-size:0.82rem;color:var(--accent-teal);word-break:break-all;background:rgba(0,184,148,0.06);border:1px solid rgba(0,184,148,0.2);border-radius:var(--radius-sm);padding:0.6rem 0.8rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-block" style="margin-top:1.5rem;">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — method GET وPOST</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="cmt">&lt;!-- GET: البيانات في URL — للبحث والاستعلامات --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">method</span><span class="pun">="</span><span class="val">get</span><span class="pun">"</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/search</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">search</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">q</span><span class="pun">"</span> <span class="atr">placeholder</span><span class="pun">="</span><span class="val">ابحث...</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">بحث</span><span class="pun">"&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- POST: البيانات مخفية — للنماذج الحساسة --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/login</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">placeholder</span><span class="pun">="</span><span class="val">البريد الإلكتروني</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">password</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">password</span><span class="pun">"</span> <span class="atr">placeholder</span><span class="pun">="</span><span class="val">كلمة المرور</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">تسجيل الدخول</span><span class="pun">"&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 2. ACTION ══ -->
+    <div class="element-block" id="action">
+      <div class="element-header">
+        <span class="element-tag-badge">action</span>
+        <h2>2. خاصية ACTION</h2>
+      </div>
+      <div class="element-body">
+        <p>
+          تحدد <strong>رابط URL</strong> الذي سترسل إليه بيانات النموذج عند الإرسال.
+          إذا لم تُحدد، تُرسل البيانات إلى رابط الصفحة الحالية نفسها.
+        </p>
+
+        <div class="info-box note" style="margin:1rem 0;">
+          <span class="icon">📌</span>
+          <p>في المثال التالي، البيانات تُرسل إلى سكريبت يسمى <code>mailinglist.php</code> على الخادم:</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — خاصية action</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="cmt">&lt;!-- ترسل البيانات إلى /mailinglist.php --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/mailinglist.php</span><span class="pun">"</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">placeholder</span><span class="pun">="</span><span class="val">بريدك الإلكتروني</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">اشترك</span><span class="pun">"&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- بدون action: ترسل إلى الصفحة الحالية --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"&gt;</span>
+  <span class="cmt">&lt;!-- البيانات تعود لنفس الصفحة --&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+
+        <!-- Action examples cards -->
+        <div class="grid-3" style="margin-top:1.5rem;gap:1rem;">
+          <div class="card" style="padding:1.1rem;">
+            <div style="font-family:var(--font-code);font-size:0.78rem;color:var(--accent-cyan);margin-bottom:0.5rem;">/login.php</div>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">نموذج تسجيل الدخول — يُرسل إلى سكريبت يتحقق من بيانات المستخدم</p>
+          </div>
+          <div class="card" style="padding:1.1rem;">
+            <div style="font-family:var(--font-code);font-size:0.78rem;color:var(--accent-teal);margin-bottom:0.5rem;">/api/contact</div>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">نموذج التواصل — يُرسل إلى API يعالج الرسالة ويُرسل البريد</p>
+          </div>
+          <div class="card" style="padding:1.1rem;">
+            <div style="font-family:var(--font-code);font-size:0.78rem;color:var(--accent-purple);margin-bottom:0.5rem;">/search?</div>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">نموذج البحث (GET) — يُضيف المعاملات للـ URL ويُعيد النتائج</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 3. TARGET ══ -->
+    <div class="element-block" id="target">
+      <div class="element-header">
+        <span class="element-tag-badge">target</span>
+        <h2>3. خاصية TARGET</h2>
+      </div>
+      <div class="element-body">
+        <p>
+          تحدد <strong>أين تظهر استجابة الخادم</strong> بعد إرسال النموذج.
+          مثال: فتح الاستجابة في تبويب جديد:
+        </p>
+
+        <div class="code-block" style="margin:1rem 0;">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — target="_blank"</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/mailinglist.php</span><span class="pun">"</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"</span> <span class="atr">target</span><span class="pun">="</span><span class="val">_blank</span><span class="pun">"&gt;</span>
+  <span class="cmt">&lt;!-- الاستجابة ستُعرض في تبويب جديد --&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+
+        <!-- Target values table -->
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>القيمة</th>
+                <th>الوصف</th>
+                <th>متى تستخدمها؟</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>_blank</code></td>
+                <td>فتح الاستجابة في تبويب/نافذة جديدة</td>
+                <td>تقارير، PDFs، صفحات خارجية</td>
+              </tr>
+              <tr>
+                <td><code>_self</code></td>
+                <td>فتح في نفس الإطار الحالي (الافتراضي)</td>
+                <td>معظم النماذج العادية</td>
+              </tr>
+              <tr>
+                <td><code>_parent</code></td>
+                <td>فتح في الإطار الأب</td>
+                <td>عند وجود iframe متداخلة</td>
+              </tr>
+              <tr>
+                <td><code>_top</code></td>
+                <td>فتح في كامل نافذة المتصفح</td>
+                <td>الخروج من iframe بالكامل</td>
+              </tr>
+              <tr>
+                <td><code>framename</code></td>
+                <td>فتح في iframe محدد بالاسم</td>
+                <td>تطبيقات بإطارات متعددة</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block" style="margin-top:1.5rem;">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — أمثلة target</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="cmt">&lt;!-- نتيجة تبويب جديد --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/report.php</span><span class="pun">"</span> <span class="atr">target</span><span class="pun">="</span><span class="val">_blank</span><span class="pun">"&gt;</span>...<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- نتيجة في نفس الصفحة (افتراضي) --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/login.php</span><span class="pun">"</span> <span class="atr">target</span><span class="pun">="</span><span class="val">_self</span><span class="pun">"&gt;</span>...<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- نتيجة في iframe باسم "resultFrame" --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/search.php</span><span class="pun">"</span> <span class="atr">target</span><span class="pun">="</span><span class="val">resultFrame</span><span class="pun">"&gt;</span>...<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span>
+<span class="pun">&lt;</span><span class="tag">iframe</span> <span class="atr">name</span><span class="pun">="</span><span class="val">resultFrame</span><span class="pun">"</span> <span class="atr">width</span><span class="pun">="</span><span class="val">100%</span><span class="pun">"</span> <span class="atr">height</span><span class="pun">="</span><span class="val">400</span><span class="pun">"&gt;&lt;/</span><span class="tag">iframe</span><span class="pun">&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Table -->
+    <div style="background:var(--bg-card);border:1px solid var(--border-accent);border-radius:var(--radius);padding:2rem;margin-top:1rem;">
+      <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--accent-cyan);">📌 ملخص الخصائص الثلاث</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>الخاصية</th>
+              <th>الوظيفة</th>
+              <th>القيم الممكنة</th>
+              <th>الافتراضي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>method</code></td>
+              <td>طريقة إرسال البيانات</td>
+              <td><code>get</code> / <code>post</code></td>
+              <td><code>get</code></td>
+            </tr>
+            <tr>
+              <td><code>action</code></td>
+              <td>وجهة URL للبيانات</td>
+              <td>أي رابط URL</td>
+              <td>الصفحة الحالية</td>
+            </tr>
+            <tr>
+              <td><code>target</code></td>
+              <td>مكان عرض الاستجابة</td>
+              <td><code>_blank</code>, <code>_self</code>, <code>_parent</code>, <code>_top</code>, framename</td>
+              <td><code>_self</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- مثال متكامل -->
+    <div class="element-block" style="margin-top:2rem;">
+      <div class="element-header">
+        <span class="element-tag-badge">✦</span>
+        <h2>مثال متكامل — الخصائص الثلاث معاً</h2>
+      </div>
+      <div class="element-body">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — نموذج كامل</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span>
+  <span class="atr">action</span><span class="pun">="</span><span class="val">/mailinglist.php</span><span class="pun">"</span>
+  <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"</span>
+  <span class="atr">target</span><span class="pun">="</span><span class="val">_blank</span><span class="pun">"</span>
+<span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">email</span><span class="pun">"&gt;</span>البريد الإلكتروني:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">required</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">button</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"&gt;</span>اشترك<span class="pun">&lt;/</span><span class="tag">button</span><span class="pun">&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!--
+  action  → ترسل إلى /mailinglist.php
+  method  → بطريقة POST (مخفية وآمنة)
+  target  → الاستجابة في تبويب جديد
+--&gt;</span></pre>
+        </div>
+
+        <div class="preview-label">▶ النتيجة في المتصفح</div>
+        <div class="result-preview">
+          <form action="#" method="post" target="_blank" onsubmit="return false;" style="display:flex;gap:0.75rem;align-items:flex-end;flex-wrap:wrap;">
+            <div>
+              <label for="demo-email-attr" style="display:block;margin-bottom:0.3rem;">البريد الإلكتروني:</label>
+              <input type="email" id="demo-email-attr" name="email" placeholder="user@example.com" style="padding:0.5rem 0.75rem;border-radius:6px;border:1px solid #ccc;">
+            </div>
+            <button type="button" onclick="alert('سيُرسل إلى /mailinglist.php عبر POST في تبويب جديد!')" style="padding:0.5rem 1.25rem;border-radius:6px;background:#0099bb;color:#fff;border:none;cursor:pointer;">
+              اشترك
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+      <a href="elements.html" class="btn btn-outline">← العناصر الأساسية</a>
+      <a href="input-types.html" class="btn btn-primary">التالي: أنواع الـ input →</a>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <p>دليل تعليمي لـ HTML Forms | مستند إلى كتاب <em>Web Pages Analysis and Design</em></p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أمثلة تفاعلية | نماذج HTML</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page-progress"></div>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">H</div>
+    HTML Forms
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="elements.html">العناصر الأساسية</a></li>
+    <li><a href="attributes.html">خصائص الـ form</a></li>
+    <li><a href="input-types.html">أنواع الـ input</a></li>
+    <li><a href="data-flow.html">تدفق البيانات</a></li>
+    <li><a href="interactive.html" class="active">أمثلة تفاعلية</a></li>
+  </ul>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html">الرئيسية</a>
+    <span class="sep">›</span>
+    <span class="current">أمثلة تفاعلية</span>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-number">✦</div>
+    <div class="hero-badge">الدرس الخامس</div>
+    <h1>أمثلة تفاعلية</h1>
+    <p>
+      نماذج HTML كاملة وحقيقية تعمل في المتصفح مع تحقق فوري من البيانات.
+      اختبر كل نموذج وشاهد كيف تعمل الخصائص التي تعلمتها.
+    </p>
+  </div>
+
+  <section class="section">
+
+    <!-- ══ Demo 1: Registration Form ══ -->
+    <div class="demo-container" style="margin-bottom:3rem;">
+      <div class="demo-header">
+        <h3>📝 نموذج التسجيل (Registration Form)</h3>
+        <div class="demo-tabs">
+          <button class="demo-tab" data-tab="preview1">معاينة</button>
+          <button class="demo-tab" data-tab="code1">الكود</button>
+        </div>
+      </div>
+
+      <!-- Preview Pane -->
+      <div class="demo-pane demo-body" data-pane="preview1">
+        <div class="info-box note" style="margin-bottom:1.5rem;">
+          <span class="icon">💡</span>
+          <p><strong>جرّب الآن:</strong> أدخل بياناتك في النموذج أدناه. ستظهر رسائل التحقق فورياً عند كتابتك في كل حقل.</p>
+        </div>
+
+        <form id="demoForm" class="form-demo" novalidate>
+          <div class="form-row">
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="fullName">
+                الاسم الكامل <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                class="form-control"
+                placeholder="أحمد محمد علي"
+                autocomplete="name"
+              >
+              <span class="error-msg" data-error="fullName"></span>
+            </div>
+
+            <!-- Age -->
+            <div class="form-group">
+              <label for="age">
+                العمر <span class="required">*</span>
+              </label>
+              <input
+                type="number"
+                id="age"
+                name="age"
+                class="form-control"
+                placeholder="25"
+                min="1"
+                max="120"
+              >
+              <span class="error-msg" data-error="age"></span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">
+              البريد الإلكتروني <span class="required">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="user@example.com"
+              autocomplete="email"
+            >
+            <span class="error-msg" data-error="email"></span>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="phone">رقم الهاتف <span style="color:var(--text-muted);font-size:0.8rem;">(اختياري)</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="form-control"
+              placeholder="+20 100 000 0000"
+              autocomplete="tel"
+            >
+            <span class="error-msg" data-error="phone"></span>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-group">
+            <label>الجنس <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="gender" value="male" checked>
+                ذكر
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="gender" value="female">
+                أنثى
+              </label>
+            </div>
+          </div>
+
+          <!-- City -->
+          <div class="form-group">
+            <label for="city">المدينة <span class="required">*</span></label>
+            <select id="city" name="city" class="form-control">
+              <option value="">-- اختر مدينتك --</option>
+              <option value="cairo">القاهرة</option>
+              <option value="alex">الإسكندرية</option>
+              <option value="giza">الجيزة</option>
+              <option value="dakahlia">الدقهلية</option>
+              <option value="damietta">دمياط</option>
+              <option value="other">أخرى</option>
+            </select>
+            <span class="error-msg" data-error="city"></span>
+          </div>
+
+          <!-- Interests (Checkboxes) -->
+          <div class="form-group">
+            <label>الاهتمامات</label>
+            <div class="check-group">
+              <label class="check-label">
+                <input type="checkbox" name="interest" value="html"> HTML
+              </label>
+              <label class="check-label">
+                <input type="checkbox" name="interest" value="css" checked> CSS
+              </label>
+              <label class="check-label">
+                <input type="checkbox" name="interest" value="js"> JavaScript
+              </label>
+              <label class="check-label">
+                <input type="checkbox" name="interest" value="python"> Python
+              </label>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label for="message">
+              رسالة قصيرة <span class="required">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              class="form-control"
+              rows="4"
+              placeholder="اكتب نبذة عنك أو سبب تسجيلك..."
+              style="resize:vertical;"
+            ></textarea>
+            <span class="error-msg" data-error="message"></span>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="form-group">
+            <label class="check-label" style="color:var(--text-primary);">
+              <input type="checkbox" name="newsletter" value="yes">
+              أود الاشتراك في النشرة الإخبارية
+            </label>
+          </div>
+
+          <!-- Buttons -->
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">إرسال التسجيل ✓</button>
+            <button type="button" id="resetBtn" class="btn btn-outline">إعادة تعيين</button>
+          </div>
+
+          <!-- Success Banner -->
+          <div id="successBanner" class="success-banner">
+            <span style="font-size:1.5rem;">🎉</span>
+            <div>
+              <strong>تم التسجيل بنجاح!</strong>
+              <p style="font-size:0.85rem;font-weight:400;color:inherit;margin-top:0.2rem;">شكراً لك. سنتواصل معك قريباً على البريد الإلكتروني الذي أدخلته.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Code Pane -->
+      <div class="demo-pane demo-body" data-pane="code1" style="display:none;">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — نموذج التسجيل</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/register.php</span><span class="pun">"</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"&gt;</span>
+
+  <span class="cmt">&lt;!-- الاسم والعمر في صف واحد --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">fullName</span><span class="pun">"&gt;</span>الاسم الكامل:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">fullName</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">fullName</span><span class="pun">"</span> <span class="atr">required</span><span class="pun">&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">email</span><span class="pun">"&gt;</span>البريد الإلكتروني:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">required</span><span class="pun">&gt;</span>
+
+  <span class="cmt">&lt;!-- الجنس بأزرار Radio --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">label</span><span class="pun">&gt;</span>الجنس:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">radio</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">gender</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">male</span><span class="pun">"</span> <span class="atr">checked</span><span class="pun">&gt;</span> ذكر
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">radio</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">gender</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">female</span><span class="pun">"&gt;</span> أنثى
+
+  <span class="cmt">&lt;!-- المدينة بقائمة منسدلة --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">city</span><span class="pun">"&gt;</span>المدينة:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">select</span> <span class="atr">id</span><span class="pun">="</span><span class="val">city</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">city</span><span class="pun">"</span> <span class="atr">required</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">=""&gt;</span>-- اختر مدينتك --<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">cairo</span><span class="pun">"&gt;</span>القاهرة<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">alex</span><span class="pun">"&gt;</span>الإسكندرية<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;/</span><span class="tag">select</span><span class="pun">&gt;</span>
+
+  <span class="cmt">&lt;!-- الاهتمامات بـ Checkboxes --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">checkbox</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">interest</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">html</span><span class="pun">"&gt;</span> HTML
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">checkbox</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">interest</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">css</span><span class="pun">"</span> <span class="atr">checked</span><span class="pun">&gt;</span> CSS
+
+  <span class="cmt">&lt;!-- رسالة نصية --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">message</span><span class="pun">"&gt;</span>رسالة:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">textarea</span> <span class="atr">id</span><span class="pun">="</span><span class="val">message</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">message</span><span class="pun">"</span> <span class="atr">rows</span><span class="pun">="</span><span class="val">4</span><span class="pun">"</span> <span class="atr">required</span><span class="pun">&gt;&lt;/</span><span class="tag">textarea</span><span class="pun">&gt;</span>
+
+  <span class="cmt">&lt;!-- الأزرار --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">إرسال التسجيل</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">reset</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">إعادة تعيين</span><span class="pun">"&gt;</span>
+
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Demo 2: Login Form ══ -->
+    <div class="demo-container" style="margin-bottom:3rem;">
+      <div class="demo-header">
+        <h3>🔐 نموذج تسجيل الدخول (Login Form)</h3>
+        <div class="demo-tabs">
+          <button class="demo-tab" data-tab="preview2">معاينة</button>
+          <button class="demo-tab" data-tab="code2">الكود</button>
+        </div>
+      </div>
+
+      <div class="demo-pane demo-body" data-pane="preview2">
+        <div style="max-width:420px;margin:0 auto;">
+          <form id="loginForm" class="form-demo" novalidate onsubmit="handleLoginDemo(event)">
+            <div style="text-align:center;margin-bottom:1.75rem;">
+              <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:0.75rem;">🔒</div>
+              <h3 style="font-size:1.1rem;font-weight:700;">تسجيل الدخول</h3>
+            </div>
+
+            <div class="form-group">
+              <label for="loginEmail">البريد الإلكتروني</label>
+              <input type="email" id="loginEmail" name="loginEmail" class="form-control" placeholder="user@example.com" required>
+              <span class="error-msg" id="loginEmailErr"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPass">كلمة المرور</label>
+              <div style="position:relative;">
+                <input type="password" id="loginPass" name="loginPass" class="form-control" placeholder="••••••••" required style="padding-left:2.5rem;">
+                <button type="button" onclick="togglePassword('loginPass', this)" style="position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;">👁</button>
+              </div>
+              <span class="error-msg" id="loginPassErr"></span>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+              <label class="check-label" style="color:var(--text-secondary);font-size:0.85rem;">
+                <input type="checkbox" name="remember"> تذكرني
+              </label>
+              <a href="#" style="font-size:0.83rem;color:var(--accent-cyan);text-decoration:none;">نسيت كلمة المرور؟</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              تسجيل الدخول
+            </button>
+
+            <div id="loginSuccess" style="display:none;margin-top:1rem;" class="success-banner">
+              <span>✅</span>
+              <span>تم تسجيل الدخول بنجاح! (تجريبي)</span>
+            </div>
+            <div id="loginError" style="display:none;margin-top:1rem;padding:0.75rem 1rem;background:rgba(255,118,117,0.1);border:1px solid rgba(255,118,117,0.3);border-radius:var(--radius-sm);color:var(--accent-orange);font-size:0.85rem;">
+              ❌ البريد الإلكتروني أو كلمة المرور غير صحيحة
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="demo-pane demo-body" data-pane="code2" style="display:none;">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — نموذج تسجيل الدخول</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/login.php</span><span class="pun">"</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">email</span><span class="pun">"&gt;</span>البريد الإلكتروني:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span>
+    <span class="atr">type</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span>
+    <span class="atr">id</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span>
+    <span class="atr">name</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span>
+    <span class="atr">required</span>
+    <span class="atr">placeholder</span><span class="pun">="</span><span class="val">user@example.com</span><span class="pun">"</span>
+  <span class="pun">&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">pass</span><span class="pun">"&gt;</span>كلمة المرور:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span>
+    <span class="atr">type</span><span class="pun">="</span><span class="val">password</span><span class="pun">"</span>
+    <span class="atr">id</span><span class="pun">="</span><span class="val">pass</span><span class="pun">"</span>
+    <span class="atr">name</span><span class="pun">="</span><span class="val">pass</span><span class="pun">"</span>
+    <span class="atr">required</span>
+    <span class="atr">placeholder</span><span class="pun">="</span><span class="val">••••••••</span><span class="pun">"</span>
+  <span class="pun">&gt;</span>
+
+  <span class="cmt">&lt;!-- تذكرني --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">label</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">checkbox</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">remember</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">1</span><span class="pun">"&gt;</span>
+    تذكرني
+  <span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">button</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"&gt;</span>تسجيل الدخول<span class="pun">&lt;/</span><span class="tag">button</span><span class="pun">&gt;</span>
+
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Demo 3: Survey Form ══ -->
+    <div class="demo-container" style="margin-bottom:3rem;">
+      <div class="demo-header">
+        <h3>📊 نموذج الاستطلاع (Survey Form)</h3>
+        <div class="demo-tabs">
+          <button class="demo-tab" data-tab="preview3">معاينة</button>
+          <button class="demo-tab" data-tab="code3">الكود</button>
+        </div>
+      </div>
+
+      <div class="demo-pane demo-body" data-pane="preview3">
+        <form id="surveyForm" class="form-demo" onsubmit="handleSurveySubmit(event)">
+          <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;">
+            <legend style="padding:0 0.5rem;font-weight:700;color:var(--accent-cyan);">📘 بيانات المتعلم</legend>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="surveyName">الاسم</label>
+                <input type="text" id="surveyName" name="surveyName" class="form-control" placeholder="اسمك">
+              </div>
+              <div class="form-group">
+                <label for="experience">سنوات الخبرة</label>
+                <select id="experience" name="experience" class="form-control">
+                  <option value="0">مبتدئ (أقل من سنة)</option>
+                  <option value="1">1-2 سنة</option>
+                  <option value="3">3-5 سنوات</option>
+                  <option value="5">أكثر من 5 سنوات</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;">
+            <legend style="padding:0 0.5rem;font-weight:700;color:var(--accent-cyan);">⭐ تقييم المحتوى</legend>
+
+            <div class="form-group">
+              <label>كيف تُقيّم وضوح المحتوى؟</label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="clarity" value="5"> ممتاز ⭐⭐⭐⭐⭐</label>
+                <label class="radio-label"><input type="radio" name="clarity" value="4" checked> جيد جداً ⭐⭐⭐⭐</label>
+                <label class="radio-label"><input type="radio" name="clarity" value="3"> جيد ⭐⭐⭐</label>
+                <label class="radio-label"><input type="radio" name="clarity" value="2"> مقبول ⭐⭐</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>مستوى الصعوبة (1 = سهل، 10 = صعب)</label>
+              <div style="display:flex;align-items:center;gap:1rem;">
+                <input type="range" name="difficulty" min="1" max="10" value="4" id="difficultyRange" style="flex:1;accent-color:var(--accent-cyan);">
+                <output id="difficultyOutput" style="min-width:2rem;font-weight:700;color:var(--accent-cyan);">4</output>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;">
+            <legend style="padding:0 0.5rem;font-weight:700;color:var(--accent-cyan);">💬 ملاحظات إضافية</legend>
+
+            <div class="form-group">
+              <label>ما الموضوعات التي تودّ إضافتها؟</label>
+              <div class="check-group">
+                <label class="check-label"><input type="checkbox" name="topics" value="css"> CSS المتقدم</label>
+                <label class="check-label"><input type="checkbox" name="topics" value="js"> JavaScript</label>
+                <label class="check-label"><input type="checkbox" name="topics" value="api"> API Integration</label>
+                <label class="check-label"><input type="checkbox" name="topics" value="a11y"> إمكانية الوصول</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="surveyComment">تعليقاتك واقتراحاتك</label>
+              <textarea id="surveyComment" name="comment" class="form-control" rows="3" placeholder="شاركنا رأيك..."></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">إرسال الاستطلاع</button>
+            <button type="reset" class="btn btn-outline">مسح</button>
+          </div>
+
+          <div id="surveySuccess" style="display:none;margin-top:1rem;" class="success-banner">
+            <span>📊</span>
+            <span>شكراً! تم استقبال إجاباتك وستساعدنا في تحسين المحتوى.</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="demo-pane demo-body" data-pane="code3" style="display:none;">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — نموذج الاستطلاع مع fieldset</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/survey.php</span><span class="pun">"</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"&gt;</span>
+
+  <span class="cmt">&lt;!-- تجميع بيانات المتعلم --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">fieldset</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">legend</span><span class="pun">&gt;</span>بيانات المتعلم<span class="pun">&lt;/</span><span class="tag">legend</span><span class="pun">&gt;</span>
+
+    <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">name</span><span class="pun">"&gt;</span>الاسم:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">name</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">name</span><span class="pun">"&gt;</span>
+
+    <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">experience</span><span class="pun">"&gt;</span>الخبرة:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">select</span> <span class="atr">id</span><span class="pun">="</span><span class="val">experience</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">experience</span><span class="pun">"&gt;</span>
+      <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">0</span><span class="pun">"&gt;</span>مبتدئ<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+      <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">1</span><span class="pun">"&gt;</span>1-2 سنة<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+      <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">3</span><span class="pun">"&gt;</span>3-5 سنوات<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;/</span><span class="tag">select</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;/</span><span class="tag">fieldset</span><span class="pun">&gt;</span>
+
+  <span class="cmt">&lt;!-- تجميع التقييم --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">fieldset</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">legend</span><span class="pun">&gt;</span>تقييم المحتوى<span class="pun">&lt;/</span><span class="tag">legend</span><span class="pun">&gt;</span>
+
+    <span class="cmt">&lt;!-- شريط التمرير --&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">difficulty</span><span class="pun">"&gt;</span>مستوى الصعوبة:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">range</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">difficulty</span><span class="pun">"</span>
+      <span class="atr">min</span><span class="pun">="</span><span class="val">1</span><span class="pun">"</span> <span class="atr">max</span><span class="pun">="</span><span class="val">10</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">5</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;/</span><span class="tag">fieldset</span><span class="pun">&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">إرسال الاستطلاع</span><span class="pun">"&gt;</span>
+
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Demo 4: All Input Types Showcase ══ -->
+    <div class="demo-container" style="margin-bottom:3rem;">
+      <div class="demo-header">
+        <h3>🎛️ نموذج مجمع — جميع أنواع الـ input</h3>
+        <div class="demo-tabs">
+          <button class="demo-tab" data-tab="preview4">معاينة</button>
+          <button class="demo-tab" data-tab="code4">الكود</button>
+        </div>
+      </div>
+
+      <div class="demo-pane demo-body" data-pane="preview4">
+        <form class="form-demo" onsubmit="handleCombinedSubmit(event)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;">
+
+            <div class="form-group">
+              <label>النص <code style="font-size:0.72rem;">type="text"</code></label>
+              <input type="text" class="form-control" placeholder="أدخل نصاً">
+            </div>
+
+            <div class="form-group">
+              <label>كلمة المرور <code style="font-size:0.72rem;">type="password"</code></label>
+              <input type="password" class="form-control" placeholder="••••••••">
+            </div>
+
+            <div class="form-group">
+              <label>البريد الإلكتروني <code style="font-size:0.72rem;">type="email"</code></label>
+              <input type="email" class="form-control" placeholder="user@example.com">
+            </div>
+
+            <div class="form-group">
+              <label>رقم <code style="font-size:0.72rem;">type="number"</code></label>
+              <input type="number" class="form-control" placeholder="25" min="0">
+            </div>
+
+            <div class="form-group">
+              <label>هاتف <code style="font-size:0.72rem;">type="tel"</code></label>
+              <input type="tel" class="form-control" placeholder="+20 100 000 0000">
+            </div>
+
+            <div class="form-group">
+              <label>URL <code style="font-size:0.72rem;">type="url"</code></label>
+              <input type="url" class="form-control" placeholder="https://example.com">
+            </div>
+
+            <div class="form-group">
+              <label>تاريخ <code style="font-size:0.72rem;">type="date"</code></label>
+              <input type="date" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label>وقت <code style="font-size:0.72rem;">type="time"</code></label>
+              <input type="time" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label>لون <code style="font-size:0.72rem;">type="color"</code></label>
+              <input type="color" value="#00d4ff" style="width:100%;height:40px;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;cursor:pointer;">
+            </div>
+
+            <div class="form-group">
+              <label>شريط تمرير <code style="font-size:0.72rem;">type="range"</code></label>
+              <input type="range" min="0" max="100" value="60" style="width:100%;accent-color:var(--accent-cyan);">
+            </div>
+
+            <div class="form-group">
+              <label>بحث <code style="font-size:0.72rem;">type="search"</code></label>
+              <input type="search" class="form-control" placeholder="ابحث هنا...">
+            </div>
+
+            <div class="form-group">
+              <label>ملف <code style="font-size:0.72rem;">type="file"</code></label>
+              <input type="file" class="form-control" style="padding:0.3rem;">
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+            <div>
+              <strong style="font-size:0.85rem;display:block;margin-bottom:0.5rem;">Checkboxes:</strong>
+              <label class="check-label"><input type="checkbox" checked> خيار 1</label>&nbsp;
+              <label class="check-label"><input type="checkbox"> خيار 2</label>&nbsp;
+              <label class="check-label"><input type="checkbox"> خيار 3</label>
+            </div>
+            <div>
+              <strong style="font-size:0.85rem;display:block;margin-bottom:0.5rem;">Radio buttons:</strong>
+              <label class="radio-label"><input type="radio" name="demo-r" checked> خيار أ</label>&nbsp;
+              <label class="radio-label"><input type="radio" name="demo-r"> خيار ب</label>&nbsp;
+              <label class="radio-label"><input type="radio" name="demo-r"> خيار ج</label>
+            </div>
+          </div>
+
+          <div class="form-submit" style="margin-top:1.25rem;">
+            <button type="submit" class="btn btn-primary">إرسال النموذج المجمع</button>
+            <button type="reset" class="btn btn-outline">إعادة تعيين</button>
+          </div>
+
+          <div id="combinedSuccess" style="display:none;margin-top:1rem;" class="success-banner">
+            <span>✅</span>
+            <span>شاهدت كيف يعمل النموذج المجمع! يمكنك الآن بناء نماذج احترافية.</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="demo-pane demo-body" data-pane="code4" style="display:none;">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — نموذج مجمع بجميع الأنواع</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span><span class="pun">&gt;</span>
+  الاسم:     <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">name</span><span class="pun">"&gt;</span>
+  البريد:    <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">email</span><span class="pun">"&gt;</span>
+  كلمة المرور: <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">password</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">password</span><span class="pun">"&gt;</span>
+
+  الجنس:
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">radio</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">gender</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">m</span><span class="pun">"&gt;</span> ذكر
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">radio</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">gender</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">f</span><span class="pun">"&gt;</span> أنثى
+
+  الهوايات:
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">checkbox</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">hobby</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">reading</span><span class="pun">"&gt;</span> القراءة
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">checkbox</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">hobby</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">travel</span><span class="pun">"&gt;</span> السفر
+
+  الرسالة:
+  <span class="pun">&lt;</span><span class="tag">textarea</span> <span class="atr">rows</span><span class="pun">="</span><span class="val">5</span><span class="pun">"</span> <span class="atr">cols</span><span class="pun">="</span><span class="val">30</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">message</span><span class="pun">"&gt;</span>أدخل عنوانك<span class="pun">&lt;/</span><span class="tag">textarea</span><span class="pun">&gt;</span>
+
+  المدينة:
+  <span class="pun">&lt;</span><span class="tag">select</span> <span class="atr">name</span><span class="pun">="</span><span class="val">city</span><span class="pun">"&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">cairo</span><span class="pun">"&gt;</span>القاهرة<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">alex</span><span class="pun">"&gt;</span>الإسكندرية<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;/</span><span class="tag">select</span><span class="pun">&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">إرسال</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">reset</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">إعادة</span><span class="pun">"&gt;</span>
+
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Validation Tips -->
+    <div style="background:var(--bg-card);border:1px solid var(--border-accent);border-radius:var(--radius);padding:2rem;margin-top:1rem;">
+      <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1.25rem;color:var(--accent-cyan);">✅ نصائح التحقق من البيانات</h3>
+      <div class="grid-3" style="gap:1rem;">
+        <div style="background:rgba(0,212,255,0.04);border:1px solid rgba(0,212,255,0.12);border-radius:var(--radius-sm);padding:1rem;">
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.5rem;color:var(--accent-cyan);">HTML5 التحقق الأصلي</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">استخدم <code>required</code>، <code>type="email"</code>، <code>min</code>، <code>max</code>، <code>minlength</code> للتحقق المدمج.</p>
+        </div>
+        <div style="background:rgba(0,184,148,0.04);border:1px solid rgba(0,184,148,0.12);border-radius:var(--radius-sm);padding:1rem;">
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.5rem;color:var(--accent-teal);">تحقق JavaScript</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">أضف منطق تحقق مخصص بـ JavaScript للقواعد المعقدة وإظهار رسائل خطأ مخصصة.</p>
+        </div>
+        <div style="background:rgba(124,106,247,0.04);border:1px solid rgba(124,106,247,0.12);border-radius:var(--radius-sm);padding:1rem;">
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.5rem;color:var(--accent-purple);">تحقق الخادم</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">دائماً تحقق من البيانات على الخادم أيضاً — لا تعتمد فقط على تحقق المتصفح.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+      <a href="data-flow.html" class="btn btn-outline">← تدفق البيانات</a>
+      <a href="index.html" class="btn btn-primary">العودة للرئيسية 🏠</a>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <p>دليل تعليمي لـ HTML Forms | مستند إلى كتاب <em>Web Pages Analysis and Design</em></p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+<script>
+  /* ─── Interactive page-specific JS ─── */
+
+  // Toggle password visibility
+  function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁';
+    }
+  }
+
+  // Login demo handler
+  function handleLoginDemo(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const pass  = document.getElementById('loginPass').value;
+    const success = document.getElementById('loginSuccess');
+    const error   = document.getElementById('loginError');
+
+    success.style.display = 'none';
+    error.style.display   = 'none';
+
+    if (!email || !pass) {
+      error.style.display = 'flex';
+      return;
+    }
+    // Demo: any valid email + password > 4 chars
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && pass.length >= 4) {
+      success.style.display = 'flex';
+      setTimeout(() => { success.style.display = 'none'; }, 4000);
+    } else {
+      error.style.display = 'flex';
+      setTimeout(() => { error.style.display = 'none'; }, 4000);
+    }
+  }
+
+  // Survey demo handler
+  function handleSurveySubmit(e) {
+    e.preventDefault();
+    const el = document.getElementById('surveySuccess');
+    el.style.display = 'flex';
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
+  }
+
+  // Combined demo handler
+  function handleCombinedSubmit(e) {
+    e.preventDefault();
+    const el = document.getElementById('combinedSuccess');
+    el.style.display = 'flex';
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
+  }
+
+  // Range slider live output
+  document.addEventListener('DOMContentLoaded', () => {
+    const range = document.getElementById('difficultyRange');
+    const out   = document.getElementById('difficultyOutput');
+    if (range && out) {
+      range.addEventListener('input', () => { out.textContent = range.value; });
+    }
+  });
+</script>
+</body>
+</html>

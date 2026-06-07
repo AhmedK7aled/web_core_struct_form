@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العناصر الأساسية | نماذج HTML</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page-progress"></div>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">H</div>
+    HTML Forms
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="elements.html" class="active">العناصر الأساسية</a></li>
+    <li><a href="attributes.html">خصائص الـ form</a></li>
+    <li><a href="input-types.html">أنواع الـ input</a></li>
+    <li><a href="data-flow.html">تدفق البيانات</a></li>
+    <li><a href="interactive.html">أمثلة تفاعلية</a></li>
+  </ul>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html">الرئيسية</a>
+    <span class="sep">›</span>
+    <span class="current">العناصر الأساسية</span>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-number">4.1</div>
+    <div class="hero-badge">الدرس الأول</div>
+    <h1>العناصر الأساسية للـ &lt;form&gt;</h1>
+    <p>
+      تعرّف على جميع عناصر النموذج من <code>&lt;label&gt;</code> إلى <code>&lt;fieldset&gt;</code>
+      مع أمثلة HTML قابلة للتطبيق فوراً.
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════
+       Intro
+  ═══════════════════════════════════ -->
+  <section class="section">
+
+    <div class="info-box note" style="margin-bottom:2rem;">
+      <span class="icon">💡</span>
+      <p>
+        <strong>النموذج بكلمة واحدة:</strong>
+        عنصر <code>&lt;form&gt;</code> هو حاوية تجمع عناصر الإدخال.
+        يحتوي المستند الواحد على عدة نماذج، لكن لا يجوز تداخلها داخل بعض.
+      </p>
+    </div>
+
+    <!-- ── A. form ── -->
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">&lt;form&gt;</span>
+        <h2>عنصر النموذج الرئيسي</h2>
+      </div>
+      <div class="element-body">
+        <p>
+          عنصر <code>&lt;form&gt;</code> هو الحاوية الكاملة للنموذج. يمكنه أن يحتوي على
+          عناصر block مثل <code>&lt;h1&gt;</code>، <code>&lt;p&gt;</code>، والقوائم،
+          لكن <strong>لا يجوز وضع form داخل form أخرى</strong>.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — بنية form</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span><span class="pun">&gt;</span>  <span class="cmt">&lt;!-- بداية النموذج --&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">input</span><span class="pun">&gt;</span>  <span class="cmt">&lt;!-- حقل إدخال --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span><span class="pun">&gt;</span>  <span class="cmt">&lt;!-- يمكن إضافة أي عدد من الحقول --&gt;</span>
+
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span>  <span class="cmt">&lt;!-- نهاية النموذج --&gt;</span></pre>
+        </div>
+
+        <div class="info-box warn">
+          <span class="icon">⚠️</span>
+          <p><strong>تحذير:</strong> احرص على إغلاق كل <code>&lt;form&gt;</code> قبل فتح نموذج آخر. لا يجوز تداخل النماذج أو تداخلها.</p>
+        </div>
+
+        <p style="margin-top:1rem;">يحتوي عنصر <code>&lt;form&gt;</code> على العناصر الفرعية التالية:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
+          <span class="pill">A. &lt;label&gt;</span>
+          <span class="pill">B. &lt;input&gt;</span>
+          <span class="pill">C. &lt;select&gt;</span>
+          <span class="pill">D. &lt;textarea&gt;</span>
+          <span class="pill">E. &lt;button&gt;</span>
+          <span class="pill">F. &lt;fieldset&gt;</span>
+          <span class="pill">F. &lt;legend&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── A. label ── -->
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">&lt;label&gt;</span>
+        <div>
+          <h2>عنصر الوسم — A</h2>
+        </div>
+      </div>
+      <div class="element-body">
+        <p>
+          عنصر <code>&lt;label&gt;</code> يعرّف تسمية (وصفاً) لعنصر النموذج. له فوائد مهمة:
+        </p>
+
+        <ul class="attr-list">
+          <li>
+            <span class="attr-name">♿ إمكانية الوصول</span>
+            <span class="attr-desc">قارئات الشاشة تنطق نص الـ label عندما يصل المستخدم إلى الحقل</span>
+          </li>
+          <li>
+            <span class="attr-name">🖱️ سهولة النقر</span>
+            <span class="attr-desc">النقر على نص الـ label يُفعّل الحقل المرتبط به — مفيد جداً مع radio buttons و checkboxes</span>
+          </li>
+          <li>
+            <span class="attr-name">🔗 الربط for/id</span>
+            <span class="attr-desc">قيمة خاصية <code>for</code> في label يجب أن تساوي قيمة <code>id</code> في input المرتبط</span>
+          </li>
+        </ul>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — ربط label بـ input</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="cmt">&lt;!-- خاصية for في label = خاصية id في input --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">username</span><span class="pun">"&gt;</span>اسم المستخدم:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+<span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">username</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">username</span><span class="pun">"&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── B. input ── -->
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">&lt;input&gt;</span>
+        <h2>عنصر الإدخال — B</h2>
+      </div>
+      <div class="element-body">
+        <p>
+          الأكثر استخداماً بين عناصر النماذج. يتغير شكله بالكامل بناءً على قيمة خاصية <code>type</code>.
+          <strong>يُستخدم فقط داخل عنصر &lt;form&gt;</strong>.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>الخاصية</th>
+                <th>الوصف</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>name</td><td>اسم الحقل الذي يُرسل إلى الخادم لتعريف القيمة</td></tr>
+              <tr><td>type</td><td>نوع الحقل: text, password, checkbox, radio, submit, …</td></tr>
+              <tr><td>value</td><td>القيمة الافتراضية أو القيمة التي تُرسل عند تحديد الخيار</td></tr>
+              <tr><td>id</td><td>معرّف فريد يُستخدم للربط مع label عبر خاصية for</td></tr>
+              <tr><td>maxlength</td><td>الحد الأقصى لعدد الأحرف التي يمكن كتابتها في الحقل</td></tr>
+              <tr><td>size</td><td>تحدد حجم الحقل المرئي (عدد الأحرف)</td></tr>
+              <tr><td>src</td><td>رابط الصورة عند استخدام type="image"</td></tr>
+              <tr><td>checked</td><td>تجعل checkbox أو radio button محددة افتراضياً</td></tr>
+              <tr><td>disabled</td><td>يمنع الحقل من استقبال التركيز أو التعديل</td></tr>
+              <tr><td>readonly</td><td>يمنع تعديل محتوى الحقل مع إمكانية القراءة</td></tr>
+              <tr><td>required</td><td>يجعل الحقل إلزامياً قبل إرسال النموذج</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — أمثلة على &lt;input&gt;</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="cmt">&lt;!-- حقل نصي --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">first_name</span><span class="pun">"</span> <span class="atr">maxlength</span><span class="pun">="</span><span class="val">50</span><span class="pun">"</span> <span class="atr">required</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- حقل كلمة مرور --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">password</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">password</span><span class="pun">"</span> <span class="atr">minlength</span><span class="pun">="</span><span class="val">8</span><span class="pun">"&gt;</span>
+
+<span class="cmt">&lt;!-- حقل للقراءة فقط --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">قيمة ثابتة</span><span class="pun">"</span> <span class="atr">readonly</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- حقل معطّل --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">غير متاح</span><span class="pun">"</span> <span class="atr">disabled</span><span class="pun">&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── C. select ── -->
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">&lt;select&gt;</span>
+        <h2>القائمة المنسدلة — C</h2>
+      </div>
+      <div class="element-body">
+        <p>
+          عنصر <code>&lt;select&gt;</code> يُنشئ قائمة منسدلة (Drop-down list).
+          كل خيار يُعرَّف بعنصر <code>&lt;option&gt;</code> بداخله.
+          بشكل افتراضي، يكون الخيار الأول محدداً.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — قائمة منسدلة بسيارات</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">cars</span><span class="pun">"&gt;</span>اختر سيارة:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+<span class="pun">&lt;</span><span class="tag">select</span> <span class="atr">id</span><span class="pun">="</span><span class="val">cars</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">cars</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">volvo</span><span class="pun">"&gt;</span>Volvo<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">saab</span><span class="pun">"&gt;</span>Saab<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">fiat</span><span class="pun">"</span> <span class="atr">selected</span><span class="pun">&gt;</span>Fiat<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>  <span class="cmt">&lt;!-- محدد مسبقاً --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">option</span> <span class="atr">value</span><span class="pun">="</span><span class="val">audi</span><span class="pun">"&gt;</span>Audi<span class="pun">&lt;/</span><span class="tag">option</span><span class="pun">&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">select</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- إظهار 3 خيارات مرئية في نفس الوقت --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">select</span> <span class="atr">id</span><span class="pun">="</span><span class="val">cars</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">cars</span><span class="pun">"</span> <span class="atr">size</span><span class="pun">="</span><span class="val">3</span><span class="pun">"&gt;</span>
+  <span class="cmt">&lt;!-- الخيارات --&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">select</span><span class="pun">&gt;</span></pre>
+        </div>
+
+        <div class="preview-label">▶ النتيجة في المتصفح</div>
+        <div class="result-preview">
+          <label for="demo-cars">اختر سيارة:</label>
+          <select id="demo-cars" name="cars">
+            <option value="volvo">Volvo</option>
+            <option value="saab">Saab</option>
+            <option value="fiat" selected>Fiat</option>
+            <option value="audi">Audi</option>
+          </select>
+        </div>
+
+        <div class="info-box tip" style="margin-top:1rem;">
+          <span class="icon">✅</span>
+          <p>
+            استخدم خاصية <code>selected</code> داخل <code>&lt;option&gt;</code>
+            لتحديد الخيار الافتراضي بدلاً من الخيار الأول.
+            استخدم <code>size="3"</code> في <code>&lt;select&gt;</code> لإظهار عدة خيارات في آنٍ واحد.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── D. textarea ── -->
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">&lt;textarea&gt;</span>
+        <h2>منطقة النص المتعدد الأسطر — D</h2>
+      </div>
+      <div class="element-body">
+        <p>
+          <code>&lt;textarea&gt;</code> يُنشئ حقل إدخال متعدد الأسطر. مناسب للتعليقات، الرسائل، والأوصاف.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>الخاصية</th><th>الوصف</th><th>مثال</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>rows</td><td>عدد الأسطر المرئية (ارتفاع المنطقة)</td><td><code>rows="5"</code></td></tr>
+              <tr><td>cols</td><td>عدد الأعمدة المرئية (عرض المنطقة)</td><td><code>cols="30"</code></td></tr>
+              <tr><td>name</td><td>اسم الحقل المُرسَل إلى الخادم</td><td><code>name="message"</code></td></tr>
+              <tr><td>placeholder</td><td>نص توضيحي يظهر عند الفراغ</td><td><code>placeholder="اكتب..."</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — textarea</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">textarea</span> <span class="atr">name</span><span class="pun">="</span><span class="val">message</span><span class="pun">"</span> <span class="atr">rows</span><span class="pun">="</span><span class="val">5</span><span class="pun">"</span> <span class="atr">cols</span><span class="pun">="</span><span class="val">40</span><span class="pun">"</span> <span class="atr">placeholder</span><span class="pun">="</span><span class="val">اكتب رسالتك هنا...</span><span class="pun">"&gt;</span>
+  النص الافتراضي يُكتب هنا بين الوسمين
+<span class="pun">&lt;/</span><span class="tag">textarea</span><span class="pun">&gt;</span></pre>
+        </div>
+
+        <div class="preview-label">▶ النتيجة في المتصفح</div>
+        <div class="result-preview">
+          <label>الرسالة:</label>
+          <textarea name="message" rows="4" cols="40" style="resize:both;">القط كان يلعب في الحديقة.</textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── E. button ── -->
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">&lt;button&gt;</span>
+        <h2>الزر القابل للنقر — E</h2>
+      </div>
+      <div class="element-body">
+        <p>
+          عنصر <code>&lt;button&gt;</code> يُنشئ زراً قابلاً للنقر.
+          يتميز عن <code>&lt;input type="button"&gt;</code> بقدرته على احتواء HTML داخله (نصوص، أيقونات، صور).
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — أنواع الأزرار</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="cmt">&lt;!-- زر مع حدث JavaScript --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">button</span> <span class="atr">type</span><span class="pun">="</span><span class="val">button</span><span class="pun">"</span> <span class="atr">onclick</span><span class="pun">="</span><span class="val">alert('مرحباً بالعالم!')</span><span class="pun">"&gt;</span>
+  اضغطني!
+<span class="pun">&lt;/</span><span class="tag">button</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- زر إرسال النموذج --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">button</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"&gt;</span>إرسال<span class="pun">&lt;/</span><span class="tag">button</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- زر إعادة تعيين النموذج --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">button</span> <span class="atr">type</span><span class="pun">="</span><span class="val">reset</span><span class="pun">"&gt;</span>مسح<span class="pun">&lt;/</span><span class="tag">button</span><span class="pun">&gt;</span></pre>
+        </div>
+
+        <div class="preview-label">▶ النتيجة في المتصفح</div>
+        <div class="result-preview">
+          <button type="button" onclick="alert('مرحباً بالعالم!')">اضغطني!</button>
+          &nbsp;
+          <button type="submit">إرسال</button>
+          &nbsp;
+          <button type="reset">مسح</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── F. fieldset + legend ── -->
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">&lt;fieldset&gt;</span>
+        <span class="element-tag-badge">&lt;legend&gt;</span>
+        <h2>تجميع الحقول — F</h2>
+      </div>
+      <div class="element-body">
+        <p>
+          <code>&lt;fieldset&gt;</code> يُجمّع الحقول المترابطة في إطار مرئي.
+          <code>&lt;legend&gt;</code> يضع عنواناً لهذا الإطار. يُحسّن كثيراً من تجربة المستخدم وإمكانية الوصول.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — fieldset و legend</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/action_page.php</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">fieldset</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">legend</span><span class="pun">&gt;</span>البيانات الشخصية:<span class="pun">&lt;/</span><span class="tag">legend</span><span class="pun">&gt;</span>
+
+    <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">fname</span><span class="pun">"&gt;</span>الاسم الأول:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">fname</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">fname</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">أحمد</span><span class="pun">"&gt;</span><span class="pun">&lt;</span><span class="tag">br</span><span class="pun">&gt;</span>
+
+    <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">lname</span><span class="pun">"&gt;</span>الاسم الأخير:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">lname</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">lname</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">محمد</span><span class="pun">"&gt;</span><span class="pun">&lt;</span><span class="tag">br</span><span class="pun">&gt;&lt;</span><span class="tag">br</span><span class="pun">&gt;</span>
+
+    <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">إرسال</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;/</span><span class="tag">fieldset</span><span class="pun">&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+
+        <div class="preview-label">▶ النتيجة في المتصفح</div>
+        <div class="result-preview">
+          <form action="#">
+            <fieldset>
+              <legend>البيانات الشخصية:</legend>
+              <label for="demo-fname">الاسم الأول:</label><br>
+              <input type="text" id="demo-fname" name="fname" value="أحمد"><br>
+              <label for="demo-lname">الاسم الأخير:</label><br>
+              <input type="text" id="demo-lname" name="lname" value="محمد"><br><br>
+              <input type="submit" value="إرسال">
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div style="background:var(--bg-card);border:1px solid var(--border-accent);border-radius:var(--radius);padding:2rem;margin-top:1rem;">
+      <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--accent-cyan);">📌 ملخص العناصر</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>العنصر</th>
+              <th>الوظيفة</th>
+              <th>ملاحظة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>&lt;form&gt;</td><td>الحاوية الرئيسية للنموذج</td><td>لا يجوز تداخلها</td></tr>
+            <tr><td>&lt;label&gt;</td><td>وصف/تسمية للحقل</td><td>for = id الحقل</td></tr>
+            <tr><td>&lt;input&gt;</td><td>حقل الإدخال متعدد الأنواع</td><td>يتغير حسب type</td></tr>
+            <tr><td>&lt;select&gt;</td><td>قائمة منسدلة</td><td>يحتوي على &lt;option&gt;</td></tr>
+            <tr><td>&lt;textarea&gt;</td><td>حقل نص متعدد الأسطر</td><td>rows و cols للأبعاد</td></tr>
+            <tr><td>&lt;button&gt;</td><td>زر قابل للنقر</td><td>يحتوي HTML داخله</td></tr>
+            <tr><td>&lt;fieldset&gt;</td><td>تجميع حقول مترابطة</td><td>يُحسّن إمكانية الوصول</td></tr>
+            <tr><td>&lt;legend&gt;</td><td>عنوان لـ fieldset</td><td>يظهر في إطار الحاوية</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+      <a href="index.html" class="btn btn-outline">← الرئيسية</a>
+      <a href="attributes.html" class="btn btn-primary">التالي: خصائص الـ form →</a>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <p>دليل تعليمي لـ HTML Forms | مستند إلى كتاب <em>Web Pages Analysis and Design</em></p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

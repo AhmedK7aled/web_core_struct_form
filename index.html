@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نماذج HTML | الصفحة الرئيسية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── Progress Bar ── -->
+<div class="page-progress"></div>
+
+<!-- ══════════════════════════════════════════════
+     Navigation
+═══════════════════════════════════════════════ -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">H</div>
+    HTML Forms
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">الرئيسية</a></li>
+    <li><a href="elements.html">العناصر الأساسية</a></li>
+    <li><a href="attributes.html">خصائص الـ form</a></li>
+    <li><a href="input-types.html">أنواع الـ input</a></li>
+    <li><a href="data-flow.html">تدفق البيانات</a></li>
+    <li><a href="interactive.html">أمثلة تفاعلية</a></li>
+  </ul>
+  <div class="nav-toggle" aria-label="قائمة التنقل">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     Hero Section
+═══════════════════════════════════════════════ -->
+<div class="page-wrapper">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <span class="hero-badge">📘 الفصل الرابع — Web Pages Analysis and Design</span>
+
+    <h1>
+      تعلّم <span class="highlight">نماذج HTML</span><br />
+      من الصفر حتى الاحتراف
+    </h1>
+
+    <p>
+      دليلك الشامل لفهم <strong>&lt;form&gt;</strong> وعناصرها وخصائصها وأنواع الـ inputs
+      وكيف تنتقل البيانات من المستخدم إلى الخادم.
+    </p>
+
+    <div class="hero-actions">
+      <a href="elements.html" class="btn btn-primary">ابدأ التعلم ←</a>
+      <a href="interactive.html" class="btn btn-outline">جرّب الأمثلة التفاعلية</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       Stats
+  ═══════════════════════════════════════════════ -->
+  <section class="section section-sm" style="padding-top:0;">
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;">
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num" data-count="6" data-suffix="+">6+</div>
+          <div class="stat-label">عناصر أساسية</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="22" data-suffix="+">22+</div>
+          <div class="stat-label">نوع input مختلف</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="3">3</div>
+          <div class="stat-label">خصائص رئيسية للـ form</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="6">6</div>
+          <div class="stat-label">خطوات تدفق البيانات</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       What You'll Learn
+  ═══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">محتوى الدورة</span>
+      <h2 class="section-title">ماذا ستتعلم في هذا الدليل؟</h2>
+      <p class="section-desc">
+        كل ما تحتاجه لفهم نماذج HTML بشكل كامل وعملي، مع أمثلة قابلة للتطبيق فوراً.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Card 1 -->
+      <a href="elements.html" class="card" style="text-decoration:none;display:block;">
+        <div class="card-icon cyan">🧩</div>
+        <h3>العناصر الأساسية</h3>
+        <p>
+          تعرّف على <code>&lt;form&gt;</code>، <code>&lt;input&gt;</code>، <code>&lt;label&gt;</code>،
+          <code>&lt;select&gt;</code>، <code>&lt;textarea&gt;</code>، <code>&lt;button&gt;</code>،
+          <code>&lt;fieldset&gt;</code> و <code>&lt;legend&gt;</code> مع أمثلة عملية لكل منها.
+        </p>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="attributes.html" class="card" style="text-decoration:none;display:block;">
+        <div class="card-icon teal">⚙️</div>
+        <h3>خصائص عنصر الـ form</h3>
+        <p>
+          اكتشف الفرق بين <code>method="GET"</code> و<code>method="POST"</code>،
+          وكيفية استخدام <code>action</code> لتحديد وجهة البيانات،
+          و<code>target</code> للتحكم في مكان العرض.
+        </p>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="input-types.html" class="card" style="text-decoration:none;display:block;">
+        <div class="card-icon purple">🎛️</div>
+        <h3>أنواع الـ input</h3>
+        <p>
+          استعرض جميع أنواع حقول الإدخال: <code>text</code>، <code>password</code>،
+          <code>checkbox</code>، <code>radio</code>، <code>date</code>، <code>color</code>
+          والمزيد — مع معاينة تفاعلية لكل نوع.
+        </p>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="data-flow.html" class="card" style="text-decoration:none;display:block;">
+        <div class="card-icon orange">🔄</div>
+        <h3>تدفق البيانات</h3>
+        <p>
+          افهم رحلة البيانات الكاملة: من لحظة كتابة المستخدم في النموذج،
+          مروراً بتشفير المتصفح وإرساله، وحتى معالجة الخادم وإرجاع الاستجابة.
+        </p>
+      </a>
+
+      <!-- Card 5 -->
+      <a href="interactive.html" class="card" style="text-decoration:none;display:block;">
+        <div class="card-icon gold">✨</div>
+        <h3>أمثلة تفاعلية</h3>
+        <p>
+          مارس التعلم عبر نماذج فعلية تعمل في المتصفح: التسجيل، تسجيل الدخول،
+          الاستطلاعات، والمزيد — مع التحقق الآني من صحة المدخلات.
+        </p>
+      </a>
+
+      <!-- Card 6 - Overview -->
+      <div class="card">
+        <div class="card-icon cyan">📋</div>
+        <h3>كيف تعمل النماذج؟</h3>
+        <p>
+          النموذج له جزءان: الواجهة الأمامية <strong>(HTML)</strong> التي يراها المستخدم،
+          والسكريبت الخلفي <strong>(Server-side)</strong> الذي يعالج البيانات.
+          كلاهما ضروري لنموذج متكامل.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       Quick Overview: Form Structure
+  ═══════════════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;">
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
+      <div style="padding:2rem 2rem 0;">
+        <span class="section-tag">نظرة سريعة</span>
+        <h2 class="section-title" style="font-size:1.5rem;text-align:right;margin-bottom:0.5rem;">البنية الأساسية لنموذج HTML</h2>
+        <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:1.25rem;">
+          أي نموذج HTML ينبني على هذا الهيكل البسيط:
+        </p>
+      </div>
+      <div class="code-block" style="border:none;border-radius:0;margin:0;">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-label">HTML</span>
+          <button class="code-copy">نسخ</button>
+        </div>
+        <pre><span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/submit.php</span><span class="pun">"</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"</span> <span class="atr">target</span><span class="pun">="</span><span class="val">_self</span><span class="pun">"&gt;</span>
+
+  <span class="cmt">&lt;!-- تجميع الحقول المترابطة --&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">fieldset</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">legend</span><span class="pun">&gt;</span>البيانات الشخصية<span class="pun">&lt;/</span><span class="tag">legend</span><span class="pun">&gt;</span>
+
+    <span class="cmt">&lt;!-- label مرتبط بـ input عبر for/id --&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">name</span><span class="pun">"&gt;</span>الاسم:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">name</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">name</span><span class="pun">"</span> <span class="atr">required</span><span class="pun">&gt;</span>
+
+    <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">email</span><span class="pun">"&gt;</span>البريد الإلكتروني:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+    <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">required</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;/</span><span class="tag">fieldset</span><span class="pun">&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">إرسال النموذج</span><span class="pun">"&gt;</span>
+
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       How Forms Work - Brief
+  ═══════════════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;">
+    <div class="section-header">
+      <span class="section-tag">كيف تعمل النماذج؟</span>
+      <h2 class="section-title">رحلة البيانات في 6 خطوات</h2>
+      <p class="section-desc">من المستخدم إلى الخادم والعودة</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;">
+      <div class="card" style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.9rem;color:var(--bg-primary);flex-shrink:0;">1</div>
+        <div>
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.25rem;">فتح الصفحة</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">المتصفح يقرأ HTML ويعرض عناصر النموذج للمستخدم</p>
+        </div>
+      </div>
+      <div class="card" style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.9rem;color:var(--bg-primary);flex-shrink:0;">2</div>
+        <div>
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.25rem;">إدخال البيانات</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">المستخدم يملأ الحقول ويضغط زر Submit</p>
+        </div>
+      </div>
+      <div class="card" style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.9rem;color:var(--bg-primary);flex-shrink:0;">3</div>
+        <div>
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.25rem;">الإرسال</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">المتصفح يشفّر البيانات ويرسلها إلى الخادم</p>
+        </div>
+      </div>
+      <div class="card" style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.9rem;color:var(--bg-primary);flex-shrink:0;">4</div>
+        <div>
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.25rem;">المعالجة</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">تطبيق الخادم يستقبل البيانات ويعالجها</p>
+        </div>
+      </div>
+      <div class="card" style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.9rem;color:var(--bg-primary);flex-shrink:0;">5</div>
+        <div>
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.25rem;">إنشاء الاستجابة</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">الخادم يبني رداً مناسباً (صفحة جديدة، رسالة، بيانات)</p>
+        </div>
+      </div>
+      <div class="card" style="display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.9rem;color:var(--bg-primary);flex-shrink:0;">6</div>
+        <div>
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:0.25rem;">عرض الاستجابة</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">الخادم يُعيد الرد إلى المتصفح ليعرضه للمستخدم</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="data-flow.html" class="btn btn-outline">عرض التفصيل الكامل مع المخطط →</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       CTA
+  ═══════════════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;padding-bottom:5rem;">
+    <div style="background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(124,106,247,0.08));border:1px solid var(--border-accent);border-radius:var(--radius);padding:3rem 2rem;text-align:center;">
+      <h2 style="font-family:var(--font-display);font-weight:900;font-size:1.8rem;margin-bottom:0.75rem;">
+        مستعد للانطلاق؟
+      </h2>
+      <p style="color:var(--text-secondary);margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto;">
+        ابدأ بالعناصر الأساسية وتقدم خطوة بخطوة حتى تبني نماذج احترافية كاملة
+      </p>
+      <div class="hero-actions">
+        <a href="elements.html" class="btn btn-primary">الدرس الأول: العناصر الأساسية</a>
+        <a href="interactive.html" class="btn btn-outline">الأمثلة التفاعلية</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <p>دليل تعليمي لـ HTML Forms | مستند إلى كتاب <em>Web Pages Analysis and Design</em></p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

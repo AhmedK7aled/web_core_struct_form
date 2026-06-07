@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أنواع الـ input | نماذج HTML</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page-progress"></div>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">H</div>
+    HTML Forms
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="elements.html">العناصر الأساسية</a></li>
+    <li><a href="attributes.html">خصائص الـ form</a></li>
+    <li><a href="input-types.html" class="active">أنواع الـ input</a></li>
+    <li><a href="data-flow.html">تدفق البيانات</a></li>
+    <li><a href="interactive.html">أمثلة تفاعلية</a></li>
+  </ul>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html">الرئيسية</a>
+    <span class="sep">›</span>
+    <span class="current">أنواع الـ input</span>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-number">4.2</div>
+    <div class="hero-badge">الدرس الثالث</div>
+    <h1>أنواع الـ &lt;input&gt;</h1>
+    <p>
+      استعرض جميع أنواع حقول الإدخال المتاحة في HTML مع أمثلة تفاعلية.
+      انقر على أي بطاقة لمعاينة الحقل فورياً في المتصفح.
+    </p>
+  </div>
+
+  <section class="section">
+
+    <div class="info-box note" style="margin-bottom:2rem;">
+      <span class="icon">🎛️</span>
+      <p>
+        <strong>22+ نوع input:</strong>
+        عنصر <code>&lt;input&gt;</code> هو الأكثر استخداماً في النماذج. شكله وسلوكه يتغيران كلياً
+        بحسب قيمة خاصية <code>type</code>.
+        انقر على أي بطاقة أدناه لمعاينة الحقل مباشرة.
+      </p>
+    </div>
+
+    <!-- Input Type Grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.85rem;margin-bottom:2.5rem;">
+
+      <div class="input-type-card card" data-type="text" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">📝</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">text</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">نص عادي</p>
+      </div>
+
+      <div class="input-type-card card" data-type="password" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🔒</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">password</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">كلمة مرور</p>
+      </div>
+
+      <div class="input-type-card card" data-type="email" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">📧</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">email</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">بريد إلكتروني</p>
+      </div>
+
+      <div class="input-type-card card" data-type="number" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🔢</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">number</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">رقم</p>
+      </div>
+
+      <div class="input-type-card card" data-type="tel" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">📞</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">tel</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">هاتف</p>
+      </div>
+
+      <div class="input-type-card card" data-type="url" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🌐</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">url</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">رابط URL</p>
+      </div>
+
+      <div class="input-type-card card" data-type="date" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">📅</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">date</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">تاريخ</p>
+      </div>
+
+      <div class="input-type-card card" data-type="time" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">⏰</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">time</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">وقت</p>
+      </div>
+
+      <div class="input-type-card card" data-type="datetime-local" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">📆</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">datetime-local</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">تاريخ ووقت</p>
+      </div>
+
+      <div class="input-type-card card" data-type="month" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🗓️</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">month</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">شهر / سنة</p>
+      </div>
+
+      <div class="input-type-card card" data-type="week" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">📋</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">week</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">أسبوع</p>
+      </div>
+
+      <div class="input-type-card card" data-type="color" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🎨</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">color</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">لون</p>
+      </div>
+
+      <div class="input-type-card card" data-type="range" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🎚️</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">range</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">شريط تمرير</p>
+      </div>
+
+      <div class="input-type-card card" data-type="checkbox" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">☑️</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">checkbox</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">مربع اختيار</p>
+      </div>
+
+      <div class="input-type-card card" data-type="radio" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🔘</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">radio</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">اختيار فردي</p>
+      </div>
+
+      <div class="input-type-card card" data-type="file" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">📎</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">file</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">رفع ملف</p>
+      </div>
+
+      <div class="input-type-card card" data-type="search" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🔍</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">search</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">بحث</p>
+      </div>
+
+      <div class="input-type-card card" data-type="submit" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">📨</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">submit</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">إرسال</p>
+      </div>
+
+      <div class="input-type-card card" data-type="reset" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🔄</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">reset</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">إعادة تعيين</p>
+      </div>
+
+      <div class="input-type-card card" data-type="button" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🖱️</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">button</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">زر مخصص</p>
+      </div>
+
+      <div class="input-type-card card" data-type="hidden" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">👁️</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">hidden</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">مخفي</p>
+      </div>
+
+      <div class="input-type-card card" data-type="image" style="padding:1rem;cursor:pointer;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🖼️</div>
+        <code style="font-size:0.82rem;color:var(--accent-cyan);">image</code>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;">صورة كزر</p>
+      </div>
+    </div>
+
+    <!-- Live Preview Panel -->
+    <div id="livePreviewPanel" style="display:none;background:var(--bg-card);border:1px solid var(--border-accent);border-radius:var(--radius);padding:1.75rem;margin-bottom:2.5rem;animation:fadeInUp 0.4s ease both;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+        <h3 id="previewTitle" style="font-size:1rem;font-weight:700;color:var(--accent-cyan);"></h3>
+        <button onclick="document.getElementById('livePreviewPanel').style.display='none'" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;">✕</button>
+      </div>
+      <div id="previewFrame" style="padding:1.25rem;background:var(--code-bg);border-radius:var(--radius-sm);font-family:var(--font-body);direction:rtl;"></div>
+    </div>
+
+    <!-- Detailed sections -->
+    <!-- A. Text -->
+    <div class="element-block" id="text-input">
+      <div class="element-header">
+        <span class="element-tag-badge">type="text"</span>
+        <h2>A. حقل النص — Text Input</h2>
+      </div>
+      <div class="element-body">
+        <p>يُستخدم للإدخال الذي يتطلب سطراً واحداً فقط مثل الأسماء وحقول البحث.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — text input</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span><span class="pun">&gt;</span>
+  الاسم الأول: <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">first_name</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">br</span><span class="pun">&gt;</span>
+  الاسم الأخير: <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">last_name</span><span class="pun">"&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+        <div class="preview-label">▶ النتيجة</div>
+        <div class="result-preview">
+          <form onsubmit="return false;">
+            الاسم الأول: <input type="text" name="first_name" placeholder="أحمد">
+            <br><br>
+            الاسم الأخير: <input type="text" name="last_name" placeholder="محمد">
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. Password -->
+    <div class="element-block" id="password-input">
+      <div class="element-header">
+        <span class="element-tag-badge">type="password"</span>
+        <h2>B. كلمة المرور — Password</h2>
+      </div>
+      <div class="element-body">
+        <p>مطابق لحقل النص، لكن ما يكتبه المستخدم يظهر كنقاط (•••) وليس حروفاً.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — password input</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span><span class="pun">&gt;</span>
+  المعرّف: <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">user_id</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">br</span><span class="pun">&gt;</span>
+  كلمة المرور: <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">password</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">password</span><span class="pun">"&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+        <div class="preview-label">▶ النتيجة</div>
+        <div class="result-preview">
+          <form onsubmit="return false;">
+            المعرّف: <input type="text" name="user_id" placeholder="user123">
+            <br><br>
+            كلمة المرور: <input type="password" name="password" placeholder="••••••••">
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- C. Checkbox -->
+    <div class="element-block" id="checkbox-input">
+      <div class="element-header">
+        <span class="element-tag-badge">type="checkbox"</span>
+        <h2>C. مربع الاختيار — Checkbox</h2>
+      </div>
+      <div class="element-body">
+        <p>تُستخدم عندما يمكن اختيار <strong>أكثر من خيار</strong> في نفس الوقت. أضف <code>checked</code> لتحديد خيار افتراضي.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — checkbox</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">checkbox</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">maths</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">on</span><span class="pun">"</span> <span class="atr">checked</span><span class="pun">&gt;</span> رياضيات
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">checkbox</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">physics</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">on</span><span class="pun">"&gt;</span> فيزياء
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">checkbox</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">chemistry</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">on</span><span class="pun">"&gt;</span> كيمياء
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+        <div class="preview-label">▶ النتيجة</div>
+        <div class="result-preview">
+          <form onsubmit="return false;">
+            <label><input type="checkbox" name="maths" checked> رياضيات</label>&nbsp;&nbsp;
+            <label><input type="checkbox" name="physics"> فيزياء</label>&nbsp;&nbsp;
+            <label><input type="checkbox" name="chemistry"> كيمياء</label>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- D. Radio -->
+    <div class="element-block" id="radio-input">
+      <div class="element-header">
+        <span class="element-tag-badge">type="radio"</span>
+        <h2>D. زر الاختيار الفردي — Radio Button</h2>
+      </div>
+      <div class="element-body">
+        <p>تُستخدم عندما يجب اختيار <strong>خيار واحد فقط</strong> من عدة خيارات. يجب أن تشترك جميع الأزرار في نفس قيمة <code>name</code>.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — radio buttons</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">radio</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">subject</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">maths</span><span class="pun">"</span> <span class="atr">checked</span><span class="pun">&gt;</span> رياضيات
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">radio</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">subject</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">physics</span><span class="pun">"&gt;</span> فيزياء
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">radio</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">subject</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">chemistry</span><span class="pun">"&gt;</span> كيمياء
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+        <div class="preview-label">▶ النتيجة</div>
+        <div class="result-preview">
+          <form onsubmit="return false;">
+            <label><input type="radio" name="subject" value="maths" checked> رياضيات</label>&nbsp;&nbsp;
+            <label><input type="radio" name="subject" value="physics"> فيزياء</label>&nbsp;&nbsp;
+            <label><input type="radio" name="subject" value="chemistry"> كيمياء</label>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- E. Buttons -->
+    <div class="element-block" id="button-inputs">
+      <div class="element-header">
+        <span class="element-tag-badge">type="submit"</span>
+        <span class="element-tag-badge">type="reset"</span>
+        <span class="element-tag-badge">type="button"</span>
+        <h2>E. أنواع الأزرار</h2>
+      </div>
+      <div class="element-body">
+        <div class="table-wrapper" style="margin-bottom:1.5rem;">
+          <table>
+            <thead>
+              <tr><th>#</th><th>النوع</th><th>الوظيفة</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><code>submit</code></td><td>إرسال البيانات إلى الخادم تلقائياً</td></tr>
+              <tr><td>2</td><td><code>reset</code></td><td>إعادة تعيين جميع الحقول لقيمها الافتراضية</td></tr>
+              <tr><td>3</td><td><code>button</code></td><td>زر مخصص يُشغّل كود JavaScript عند الضغط</td></tr>
+              <tr><td>4</td><td><code>image</code></td><td>صورة تعمل كزر إرسال</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML — Button Controls</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span><span class="pun">&gt;</span>
+  زر الإرسال: <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">إرسال</span><span class="pun">"&gt;</span>
+  زر الإعادة: <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">reset</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">إعادة تعيين</span><span class="pun">"&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+        <div class="preview-label">▶ النتيجة</div>
+        <div class="result-preview">
+          <form onsubmit="return false;">
+            زر الإرسال: <input type="submit" value="إرسال">&nbsp;&nbsp;
+            زر الإعادة: <input type="reset" value="إعادة تعيين">
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Complete Reference Table -->
+    <div style="background:var(--bg-card);border:1px solid var(--border-accent);border-radius:var(--radius);padding:2rem;margin-top:1rem;">
+      <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1.25rem;color:var(--accent-cyan);">📋 جدول مرجعي شامل — جميع أنواع الـ input</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>النوع</th>
+              <th>الوصف</th>
+              <th>مثال الاستخدام</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>text</code></td><td>إدخال نص عادي</td><td>الاسم، العنوان</td></tr>
+            <tr><td><code>password</code></td><td>نص مخفي بنقاط</td><td>كلمة المرور</td></tr>
+            <tr><td><code>email</code></td><td>بريد إلكتروني مع تحقق</td><td>user@example.com</td></tr>
+            <tr><td><code>number</code></td><td>أرقام فقط</td><td>العمر، الكمية</td></tr>
+            <tr><td><code>tel</code></td><td>رقم هاتف</td><td>+20 100 000 0000</td></tr>
+            <tr><td><code>url</code></td><td>رابط URL مع تحقق</td><td>https://example.com</td></tr>
+            <tr><td><code>date</code></td><td>منتقي تاريخ</td><td>تاريخ الميلاد</td></tr>
+            <tr><td><code>time</code></td><td>منتقي وقت</td><td>موعد الاجتماع</td></tr>
+            <tr><td><code>datetime-local</code></td><td>تاريخ ووقت معاً</td><td>حجز موعد</td></tr>
+            <tr><td><code>month</code></td><td>شهر وسنة</td><td>تاريخ انتهاء البطاقة</td></tr>
+            <tr><td><code>week</code></td><td>رقم الأسبوع</td><td>جدول أسبوعي</td></tr>
+            <tr><td><code>color</code></td><td>منتقي لون</td><td>لون الخلفية</td></tr>
+            <tr><td><code>range</code></td><td>شريط تمرير</td><td>مستوى الصوت</td></tr>
+            <tr><td><code>checkbox</code></td><td>اختيار متعدد</td><td>الاهتمامات</td></tr>
+            <tr><td><code>radio</code></td><td>اختيار فردي</td><td>الجنس</td></tr>
+            <tr><td><code>file</code></td><td>رفع ملف</td><td>صورة الملف الشخصي</td></tr>
+            <tr><td><code>hidden</code></td><td>حقل مخفي</td><td>CSRF token</td></tr>
+            <tr><td><code>submit</code></td><td>زر إرسال النموذج</td><td>تأكيد</td></tr>
+            <tr><td><code>reset</code></td><td>زر إعادة التعيين</td><td>مسح</td></tr>
+            <tr><td><code>button</code></td><td>زر مخصص</td><td>أي إجراء JavaScript</td></tr>
+            <tr><td><code>image</code></td><td>صورة كزر إرسال</td><td>شعار كزر</td></tr>
+            <tr><td><code>search</code></td><td>حقل بحث</td><td>شريط البحث</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+      <a href="attributes.html" class="btn btn-outline">← خصائص الـ form</a>
+      <a href="data-flow.html" class="btn btn-primary">التالي: تدفق البيانات →</a>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <p>دليل تعليمي لـ HTML Forms | مستند إلى كتاب <em>Web Pages Analysis and Design</em></p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

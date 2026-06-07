@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تدفق البيانات | نماذج HTML</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Extra styles for data-flow page ── */
+
+    /* Architecture Diagram */
+    .arch-diagram {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      margin: 2rem 0;
+      overflow-x: auto;
+    }
+
+    .arch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: nowrap;
+    }
+
+    .arch-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 100px;
+    }
+
+    .arch-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.25rem;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .arch-box:hover {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 16px rgba(0,212,255,0.2);
+    }
+
+    .arch-box.user    { border-color: var(--accent-teal);   background: rgba(0,184,148,0.08); }
+    .arch-box.browser { border-color: var(--accent-cyan);   background: rgba(0,212,255,0.08); }
+    .arch-box.server  { border-color: var(--accent-purple); background: rgba(124,106,247,0.08); }
+    .arch-box.cgi     { border-color: var(--accent-orange); background: rgba(255,118,117,0.08); }
+    .arch-box.db      { border-color: var(--accent-gold);   background: rgba(253,203,110,0.08); }
+
+    .arch-box .node-icon {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .arch-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      padding: 0 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .arch-arrow .arrow-line {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      position: relative;
+    }
+
+    .arch-arrow .arrow-line::after {
+      content: '▶';
+      position: absolute;
+      right: -8px;
+      top: -8px;
+      font-size: 0.7rem;
+      color: var(--accent-purple);
+    }
+
+    .arch-arrow .arrow-back {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(270deg, var(--accent-teal), var(--accent-cyan));
+      position: relative;
+    }
+
+    .arch-arrow .arrow-back::before {
+      content: '◀';
+      position: absolute;
+      left: -8px;
+      top: -8px;
+      font-size: 0.7rem;
+      color: var(--accent-teal);
+    }
+
+    .arch-arrow .arrow-label {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Vertical sub-arrow inside CGI block */
+    .cgi-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .v-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 0.2rem 0;
+    }
+    .v-arrow-line {
+      width: 2px;
+      height: 28px;
+      background: linear-gradient(180deg, var(--accent-orange), var(--accent-gold));
+    }
+    .v-arrow-label {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+    }
+
+    /* Encoding Demo */
+    .encode-demo {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 1.5rem 0;
+    }
+
+    .encode-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .encode-row:last-child { border-bottom: none; }
+
+    .encode-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .encode-field label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .encode-value {
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--accent-gold);
+      word-break: break-all;
+    }
+
+    .encode-value.encoded {
+      color: var(--accent-cyan);
+    }
+
+    .encode-arrow {
+      font-size: 1.25rem;
+      color: var(--accent-purple);
+      flex-shrink: 0;
+    }
+
+    /* Animated Flow Demo */
+    .flow-anim-wrapper {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 1.5rem 0;
+    }
+
+    .flow-anim-stages {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      position: relative;
+      padding-bottom: 1.5rem;
+    }
+
+    .flow-anim-stages::after {
+      content: '';
+      position: absolute;
+      bottom: 0.5rem;
+      right: 5%;
+      left: 5%;
+      height: 2px;
+      background: var(--border);
+    }
+
+    .stage-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      position: relative;
+    }
+
+    .stage-node .s-icon {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      transition: all 0.4s ease;
+      z-index: 1;
+    }
+
+    .stage-node.active .s-icon {
+      border-color: var(--accent-cyan);
+      background: rgba(0,212,255,0.12);
+      box-shadow: 0 0 20px rgba(0,212,255,0.3);
+    }
+
+    .stage-node .s-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      transition: color 0.4s ease;
+    }
+
+    .stage-node.active .s-label {
+      color: var(--accent-cyan);
+    }
+
+    .stage-node .s-dot {
+      position: absolute;
+      bottom: -1.1rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.4s ease;
+    }
+
+    .stage-node.active .s-dot {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px rgba(0,212,255,0.6);
+    }
+
+    .stage-node.done .s-dot {
+      background: var(--accent-teal);
+    }
+
+    .stage-node.done .s-icon {
+      border-color: var(--accent-teal);
+      background: rgba(0,184,148,0.08);
+    }
+
+    .anim-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .anim-log {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin-top: 1.25rem;
+      min-height: 64px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+
+    .anim-log .log-step {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* URL builder demo */
+    .url-live-builder {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 1.5rem 0;
+    }
+
+    .url-builder-header {
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .url-builder-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .url-builder-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .url-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .url-input-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .url-input-group input {
+      padding: 0.5rem 0.75rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+      direction: ltr;
+    }
+
+    .url-input-group input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .url-result {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-family: var(--font-code);
+      font-size: 0.82rem;
+      color: var(--accent-gold);
+      word-break: break-all;
+      direction: ltr;
+      min-height: 42px;
+      line-height: 1.6;
+    }
+
+    .url-result .url-base { color: var(--accent-teal); }
+    .url-result .url-sep  { color: var(--accent-purple); }
+    .url-result .url-key  { color: var(--accent-cyan); }
+    .url-result .url-eq   { color: var(--text-muted); }
+    .url-result .url-val  { color: var(--accent-gold); }
+    .url-result .url-amp  { color: var(--text-muted); }
+
+    /* POST vs GET comparison table enhancements */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .comp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .comp-card-header {
+      padding: 0.85rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .comp-card.get  .comp-card-header { background: rgba(0,184,148,0.08); color: var(--accent-teal); }
+    .comp-card.post .comp-card-header { background: rgba(124,106,247,0.08); color: var(--accent-purple); }
+
+    .comp-card-body {
+      padding: 1.25rem;
+    }
+
+    .comp-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .comp-item:last-child { border-bottom: none; }
+
+    .comp-item .ci-icon {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    /* Response Types Section */
+    .response-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .response-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: all 0.3s ease;
+    }
+
+    .response-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .response-card .r-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .response-card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .response-card p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Packet simulation */
+    .packet-demo {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      direction: ltr;
+    }
+
+    .packet-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      text-align: right;
+      direction: rtl;
+    }
+
+    .packet-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.4rem 0;
+      font-family: var(--font-code);
+      font-size: 0.82rem;
+      border-bottom: 1px dashed rgba(255,255,255,0.04);
+    }
+
+    .packet-line:last-child { border-bottom: none; }
+
+    .packet-key {
+      color: var(--accent-teal);
+      min-width: 160px;
+      flex-shrink: 0;
+    }
+
+    .packet-val { color: var(--accent-gold); }
+    .packet-sep { color: var(--text-muted); }
+
+    /* Page nav footer */
+    .page-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .page-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      padding: 0.6rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: all 0.25s ease;
+    }
+
+    .page-nav-link:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: var(--border-accent);
+    }
+
+    @media (max-width: 640px) {
+      .url-builder-fields { grid-template-columns: 1fr; }
+      .comparison-grid    { grid-template-columns: 1fr; }
+      .arch-row           { flex-direction: column; }
+      .arch-arrow         { transform: rotate(90deg); }
+      .encode-row         { grid-template-columns: 1fr; }
+      .encode-arrow       { transform: rotate(90deg); }
+      .flow-anim-stages   { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-progress"></div>
+
+<!-- ══════════════════════════════════════
+     Navigation
+═══════════════════════════════════════ -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">H</div>
+    HTML Forms
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="elements.html">العناصر الأساسية</a></li>
+    <li><a href="attributes.html">خصائص الـ form</a></li>
+    <li><a href="input-types.html">أنواع الـ input</a></li>
+    <li><a href="data-flow.html" class="active">تدفق البيانات</a></li>
+    <li><a href="interactive.html">أمثلة تفاعلية</a></li>
+  </ul>
+  <div class="nav-toggle" aria-label="قائمة التنقل">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html">الرئيسية</a>
+    <span class="sep">›</span>
+    <span class="current">تدفق البيانات</span>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-number">Flow</div>
+    <div class="hero-badge">الدرس الرابع</div>
+    <h1>رحلة البيانات من النموذج إلى الخادم</h1>
+    <p>
+      افهم ما يحدث فعلياً خلف الكواليس — من لحظة ضغط المستخدم على Submit
+      حتى وصول الاستجابة إلى شاشته، مع تصور تفاعلي لكل خطوة.
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 — Architecture Diagram
+  ═══════════════════════════════════════ -->
+  <section class="section">
+
+    <div class="section-header">
+      <span class="section-tag">المعمارية العامة</span>
+      <h2 class="section-title">مخطط تدفق المعلومات في النماذج</h2>
+      <p class="section-desc">
+        هذا هو نفس المخطط الموجود في كتاب <em>Web Pages Analysis and Design</em> — مُصمَّم
+        بشكل تفاعلي لتسهيل الفهم.
+      </p>
+    </div>
+
+    <!-- Architecture Diagram -->
+    <div class="arch-diagram">
+      <div class="arch-row" style="gap:0.5rem;flex-wrap:wrap;justify-content:center;">
+
+        <!-- User -->
+        <div class="arch-node">
+          <div class="arch-box user">
+            <span class="node-icon">👤</span>
+            المستخدم
+          </div>
+        </div>
+
+        <!-- User ↔ Browser arrows -->
+        <div class="arch-arrow">
+          <div class="arrow-line"></div>
+          <div class="arrow-label">Input</div>
+          <div style="height:6px;"></div>
+          <div class="arrow-back"></div>
+          <div class="arrow-label">Output</div>
+        </div>
+
+        <!-- Browser -->
+        <div class="arch-node">
+          <div class="arch-box browser">
+            <span class="node-icon">🌐</span>
+            المتصفح
+          </div>
+        </div>
+
+        <!-- Browser ↔ Server arrows -->
+        <div class="arch-arrow">
+          <div class="arrow-line"></div>
+          <div class="arrow-label">HTML Form</div>
+          <div style="height:6px;"></div>
+          <div class="arrow-back"></div>
+          <div class="arrow-label">HTML Document</div>
+        </div>
+
+        <!-- Web Server -->
+        <div class="arch-node">
+          <div class="arch-box server">
+            <span class="node-icon">🖥️</span>
+            Web Server
+          </div>
+        </div>
+
+        <!-- Server ↔ CGI arrows -->
+        <div class="arch-arrow">
+          <div class="arrow-line"></div>
+          <div class="arrow-label">Data from Form</div>
+          <div style="height:6px;"></div>
+          <div class="arrow-back"></div>
+          <div class="arrow-label">HTML Document</div>
+        </div>
+
+        <!-- CGI + DB column -->
+        <div class="arch-node">
+          <div class="cgi-block">
+            <div class="arch-box cgi">
+              <span class="node-icon">⚙️</span>
+              Form Processing<br><small style="font-weight:400;">(CGI / PHP / JS)</small>
+            </div>
+            <div class="v-arrow">
+              <div class="v-arrow-line"></div>
+              <div class="v-arrow-label">Data Flow</div>
+              <div class="v-arrow-line"></div>
+            </div>
+            <div class="arch-box db">
+              <span class="node-icon">🗄️</span>
+              Database<br><small style="font-weight:400;">Management</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="info-box note" style="margin-top:0;">
+      <span class="icon">📌</span>
+      <p>
+        <strong>نقطة مهمة:</strong>
+        النموذج وحده (HTML) لا يكفي. يحتاج دائماً إلى
+        <strong>تطبيق أو سكريبت على الخادم</strong> (مثل PHP أو Node.js)
+        يستقبل البيانات ويعالجها ويُرجع استجابة مناسبة.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 — 6 Steps Animation
+  ═══════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;">
+
+    <div class="section-header">
+      <span class="section-tag">الخطوات التفصيلية</span>
+      <h2 class="section-title">رحلة النموذج في 6 خطوات</h2>
+      <p class="section-desc">
+        اضغط على <strong>"ابدأ التتبع"</strong> لمتابعة رحلة البيانات خطوةً بخطوة
+        مع شرح تفصيلي لكل مرحلة.
+      </p>
+    </div>
+
+    <!-- Animated Stage Tracker -->
+    <div class="flow-anim-wrapper">
+      <div class="flow-anim-stages" id="flowStages">
+        <div class="stage-node" data-step="1">
+          <div class="s-icon">🖥️</div>
+          <div class="s-label">فتح<br>الصفحة</div>
+          <div class="s-dot"></div>
+        </div>
+        <div class="stage-node" data-step="2">
+          <div class="s-icon">✍️</div>
+          <div class="s-label">إدخال<br>البيانات</div>
+          <div class="s-dot"></div>
+        </div>
+        <div class="stage-node" data-step="3">
+          <div class="s-icon">📡</div>
+          <div class="s-label">الإرسال<br>للخادم</div>
+          <div class="s-dot"></div>
+        </div>
+        <div class="stage-node" data-step="4">
+          <div class="s-icon">⚙️</div>
+          <div class="s-label">معالجة<br>البيانات</div>
+          <div class="s-dot"></div>
+        </div>
+        <div class="stage-node" data-step="5">
+          <div class="s-icon">📝</div>
+          <div class="s-label">إنشاء<br>الاستجابة</div>
+          <div class="s-dot"></div>
+        </div>
+        <div class="stage-node" data-step="6">
+          <div class="s-icon">✅</div>
+          <div class="s-label">عرض<br>النتيجة</div>
+          <div class="s-dot"></div>
+        </div>
+      </div>
+
+      <div class="anim-log" id="animLog">
+        <span style="color:var(--text-muted);">اضغط "ابدأ التتبع" لمشاهدة رحلة البيانات خطوةً بخطوة...</span>
+      </div>
+
+      <div class="anim-controls">
+        <button class="btn btn-primary" id="startFlowAnim">▶ ابدأ التتبع</button>
+        <button class="btn btn-outline" id="resetFlowAnim">↺ إعادة تعيين</button>
+        <span id="stepCounter" style="font-size:0.85rem;color:var(--text-muted);"></span>
+      </div>
+    </div>
+
+    <!-- Detailed 6-step flow diagram -->
+    <div class="flow-diagram" id="flowDetailDiagram">
+
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h4>فتح الصفحة في المتصفح</h4>
+          <p>
+            يفتح المتصفح ملف HTML ويقرأ عناصر <code>&lt;form&gt;</code> والـ inputs،
+            ثم يُحوّلها إلى واجهة مرئية — حقول نصية، أزرار، قوائم — تظهر للمستخدم.
+          </p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h4>إدخال البيانات والضغط على Submit</h4>
+          <p>
+            يكتب المستخدم في الحقول ويختار القيم المناسبة، ثم يضغط زر الإرسال.
+            قد يتحقق المتصفح من صحة البيانات عبر قواعد HTML5 قبل الإرسال
+            (مثل <code>required</code> و<code>type="email"</code>).
+          </p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h4>التشفير والإرسال إلى الخادم</h4>
+          <p>
+            يجمع المتصفح قيم الحقول ويُشفّرها بصيغة <code>URL encoding</code>،
+            ثم يرسلها إلى العنوان المحدد في <code>action</code>
+            باستخدام الطريقة المحددة في <code>method</code> (GET أو POST).
+          </p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <h4>معالجة البيانات على الخادم</h4>
+          <p>
+            يستقبل الخادم البيانات ويمررها إلى السكريبت (PHP / Node.js / Python إلخ).
+            قد يحفظ الخادم البيانات في قاعدة بيانات، أو يُرسل إيميلاً،
+            أو يُجري عملية حسابية بناءً على ما أرسله المستخدم.
+          </p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <h4>إنشاء الاستجابة</h4>
+          <p>
+            بعد المعالجة، يُنشئ الخادم استجابةً مناسبة. قد تكون
+            صفحة HTML جديدة، أو بيانات JSON، أو إعادة توجيه لصفحة أخرى،
+            أو رسالة خطأ إذا كانت البيانات غير صحيحة.
+          </p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-step">
+        <div class="flow-num">6</div>
+        <div class="flow-content">
+          <h4>عرض الاستجابة للمستخدم</h4>
+          <p>
+            يستقبل المتصفح استجابة الخادم ويعرضها للمستخدم.
+            يتحكم الخاصية <code>target</code> في كيفية العرض:
+            في نفس النافذة، أو نافذة جديدة، أو داخل iframe.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 — Encoding
+  ═══════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;">
+
+    <div class="section-header">
+      <span class="section-tag">تشفير البيانات</span>
+      <h2 class="section-title">كيف يُشفّر المتصفح البيانات؟</h2>
+      <p class="section-desc">
+        قبل الإرسال، يُحوّل المتصفح بيانات النموذج إلى نص مُشفَّر يمكن نقله عبر HTTP.
+      </p>
+    </div>
+
+    <div class="info-box note" style="margin-bottom:1.5rem;">
+      <span class="icon">🔤</span>
+      <p>
+        عند إرسال نموذج بطريقة GET أو POST، يُشفَّر اسم كل حقل وقيمته بصيغة
+        <strong>URL Encoding</strong>: المسافات تصبح <code>%20</code>،
+        وعلامة <code>@</code> تصبح <code>%40</code>، وتُفصل الأزواج بعلامة <code>&amp;</code>.
+      </p>
+    </div>
+
+    <!-- Example from the book -->
+    <div class="encode-demo">
+      <div style="padding:0.85rem 1.5rem;border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02);">
+        <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">مثال من الكتاب — تشفير بيانات المستخدم</span>
+      </div>
+      <div class="encode-row">
+        <div class="encode-field">
+          <label>القيمة الأصلية</label>
+          <div class="encode-value">username = Sally Strongarm</div>
+        </div>
+        <div class="encode-arrow">→</div>
+        <div class="encode-field">
+          <label>بعد التشفير</label>
+          <div class="encode-value encoded">username=Sally%20Strongarm</div>
+        </div>
+      </div>
+      <div class="encode-row">
+        <div class="encode-field">
+          <label>القيمة الأصلية</label>
+          <div class="encode-value">email = strongarm@example.com</div>
+        </div>
+        <div class="encode-arrow">→</div>
+        <div class="encode-field">
+          <label>بعد التشفير</label>
+          <div class="encode-value encoded">email=strongarm%40example.com</div>
+        </div>
+      </div>
+      <div style="padding:1rem 1.5rem;background:rgba(0,212,255,0.04);border-top:1px solid var(--border);">
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;">البيانات الكاملة المُرسَلة</div>
+        <div class="encode-value encoded" style="padding:0.65rem 1rem;font-size:0.88rem;">
+          username=Sally%20Strongarm&amp;email=strongarm%40example.com
+        </div>
+      </div>
+    </div>
+
+    <!-- Live URL Builder -->
+    <div class="url-live-builder">
+      <div class="url-builder-header">⚡ محاكي التشفير التفاعلي — اكتب وشاهد نتيجة GET URL</div>
+      <div class="url-builder-body">
+        <div class="url-builder-fields">
+          <div class="url-input-group">
+            <label>الاسم (name)</label>
+            <input type="text" id="liveField1" placeholder="Sally Strongarm" value="Sally Strongarm" />
+          </div>
+          <div class="url-input-group">
+            <label>البريد (email)</label>
+            <input type="text" id="liveField2" placeholder="user@example.com" value="strongarm@example.com" />
+          </div>
+          <div class="url-input-group">
+            <label>المدينة (city)</label>
+            <input type="text" id="liveField3" placeholder="القاهرة" value="" />
+          </div>
+          <div class="url-input-group">
+            <label>العمر (age)</label>
+            <input type="text" id="liveField4" placeholder="25" value="" />
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.4rem;">🔗 الرابط المُشفَّر (GET URL)</div>
+          <div class="url-result" id="liveUrlResult">
+            <span class="url-base">https://example.com/submit.php</span>
+          </div>
+        </div>
+        <div class="info-box tip" style="margin:0;">
+          <span class="icon">💡</span>
+          <p>
+            مع <code>method="GET"</code> تظهر البيانات في شريط العنوان بهذا الشكل — هذا مفيد للبحث والمشاركة،
+            لكنه غير مناسب لكلمات المرور أو البيانات الحساسة.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTTP Packet Visual -->
+    <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.15rem;margin:2rem 0 0.5rem;">بنية طلب HTTP الكاملة (POST)</h3>
+    <p style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:1rem;">
+      مع طريقة POST تُرسَل البيانات في جسم الطلب وليس في الرابط، مما يوفر مساحة أكبر وأماناً أعلى:
+    </p>
+
+    <div class="packet-demo">
+      <div class="packet-label">HTTP Request — POST</div>
+      <div class="packet-line">
+        <span class="packet-key">POST /mailinglist.php HTTP/1.1</span>
+      </div>
+      <div class="packet-line">
+        <span class="packet-key">Host:</span>
+        <span class="packet-sep"> </span>
+        <span class="packet-val">www.example.com</span>
+      </div>
+      <div class="packet-line">
+        <span class="packet-key">Content-Type:</span>
+        <span class="packet-sep"> </span>
+        <span class="packet-val">application/x-www-form-urlencoded</span>
+      </div>
+      <div class="packet-line">
+        <span class="packet-key">Content-Length:</span>
+        <span class="packet-sep"> </span>
+        <span class="packet-val">52</span>
+      </div>
+      <div class="packet-line" style="border-top:1px dashed rgba(255,255,255,0.1);margin-top:0.4rem;padding-top:0.6rem;">
+        <span class="packet-key">[Request Body]</span>
+      </div>
+      <div class="packet-line">
+        <span class="packet-val">username=Sally%20Strongarm&amp;email=strongarm%40example.com</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4 — GET vs POST
+  ═══════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;">
+
+    <div class="section-header">
+      <span class="section-tag">طرق الإرسال</span>
+      <h2 class="section-title">GET مقابل POST — متى تستخدم كلاً منهما؟</h2>
+      <p class="section-desc">
+        الطريقتان مختلفتان في كيفية تعامل المتصفح مع البيانات وأين تُرسل.
+      </p>
+    </div>
+
+    <div class="comparison-grid">
+
+      <!-- GET -->
+      <div class="comp-card get">
+        <div class="comp-card-header">
+          <span>🟢</span> GET
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-item"><span class="ci-icon">🔗</span> البيانات تُضاف إلى الرابط</div>
+          <div class="comp-item"><span class="ci-icon">👁️</span> مرئية في شريط العنوان</div>
+          <div class="comp-item"><span class="ci-icon">📌</span> قابل للحفظ كـ bookmark</div>
+          <div class="comp-item"><span class="ci-icon">🔄</span> يمكن التراجع والتكرار</div>
+          <div class="comp-item"><span class="ci-icon">📏</span> محدودية في حجم البيانات (~2000 حرف)</div>
+          <div class="comp-item"><span class="ci-icon">🔍</span> مناسب لنماذج البحث</div>
+          <div class="comp-item"><span class="ci-icon">🚫</span> غير مناسب لكلمات المرور</div>
+          <div class="comp-item"><span class="ci-icon">💾</span> يُخزَّن في Cache وسجل المتصفح</div>
+        </div>
+      </div>
+
+      <!-- POST -->
+      <div class="comp-card post">
+        <div class="comp-card-header">
+          <span>🟣</span> POST
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-item"><span class="ci-icon">📦</span> البيانات في جسم الطلب</div>
+          <div class="comp-item"><span class="ci-icon">🙈</span> لا تظهر في شريط العنوان</div>
+          <div class="comp-item"><span class="ci-icon">🔒</span> أكثر أماناً للبيانات الحساسة</div>
+          <div class="comp-item"><span class="ci-icon">♾️</span> لا حد عملي لحجم البيانات</div>
+          <div class="comp-item"><span class="ci-icon">📁</span> يدعم رفع الملفات (multipart)</div>
+          <div class="comp-item"><span class="ci-icon">🔐</span> مناسب لنماذج تسجيل الدخول</div>
+          <div class="comp-item"><span class="ci-icon">⚠️</span> تحذير عند إعادة الإرسال (F5)</div>
+          <div class="comp-item"><span class="ci-icon">🚫</span> لا يُخزَّن في Cache</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Decision helper table -->
+    <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin:2rem 0 0.75rem;">متى تختار كل طريقة؟</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>الحالة</th>
+            <th>الطريقة الموصى بها</th>
+            <th>السبب</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>نموذج بحث في موقع</td>
+            <td><span class="pill" style="background:rgba(0,184,148,0.1);color:var(--accent-teal);border-color:rgba(0,184,148,0.3);">GET</span></td>
+            <td style="color:var(--text-secondary);font-size:0.88rem;">يمكن مشاركة رابط نتائج البحث</td>
+          </tr>
+          <tr>
+            <td>تسجيل الدخول (username + password)</td>
+            <td><span class="pill" style="background:rgba(124,106,247,0.1);color:var(--accent-purple);border-color:rgba(124,106,247,0.3);">POST</span></td>
+            <td style="color:var(--text-secondary);font-size:0.88rem;">حماية كلمة المرور من الظهور في الرابط</td>
+          </tr>
+          <tr>
+            <td>نموذج تسجيل مستخدم جديد</td>
+            <td><span class="pill" style="background:rgba(124,106,247,0.1);color:var(--accent-purple);border-color:rgba(124,106,247,0.3);">POST</span></td>
+            <td style="color:var(--text-secondary);font-size:0.88rem;">بيانات كثيرة وحساسة</td>
+          </tr>
+          <tr>
+            <td>فلترة منتجات في متجر</td>
+            <td><span class="pill" style="background:rgba(0,184,148,0.1);color:var(--accent-teal);border-color:rgba(0,184,148,0.3);">GET</span></td>
+            <td style="color:var(--text-secondary);font-size:0.88rem;">يمكن حفظ الفلتر في bookmark</td>
+          </tr>
+          <tr>
+            <td>رفع صورة أو ملف</td>
+            <td><span class="pill" style="background:rgba(124,106,247,0.1);color:var(--accent-purple);border-color:rgba(124,106,247,0.3);">POST</span></td>
+            <td style="color:var(--text-secondary);font-size:0.88rem;">الملفات لا يمكن تمريرها في الرابط</td>
+          </tr>
+          <tr>
+            <td>استطلاع رأي قصير</td>
+            <td><span class="pill" style="background:rgba(124,106,247,0.1);color:var(--accent-purple);border-color:rgba(124,106,247,0.3);">POST</span></td>
+            <td style="color:var(--text-secondary);font-size:0.88rem;">يحفظ البيانات في قاعدة البيانات</td>
+          </tr>
+          <tr>
+            <td>اشتراك في قائمة بريدية</td>
+            <td><span class="pill" style="background:rgba(124,106,247,0.1);color:var(--accent-purple);border-color:rgba(124,106,247,0.3);">POST</span></td>
+            <td style="color:var(--text-secondary);font-size:0.88rem;">يُنفّذ إجراءً على الخادم</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 5 — Response Types
+  ═══════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;">
+
+    <div class="section-header">
+      <span class="section-tag">استجابة الخادم</span>
+      <h2 class="section-title">ماذا يُرجع الخادم بعد معالجة النموذج؟</h2>
+      <p class="section-desc">
+        نوع الاستجابة يعتمد على هدف النموذج ونتيجة المعالجة.
+      </p>
+    </div>
+
+    <div class="response-grid">
+
+      <div class="response-card">
+        <span class="r-icon">🔄</span>
+        <h4>إعادة تحميل الصفحة</h4>
+        <p>يُعيد الخادم نفس صفحة النموذج ببيانات محدَّثة، مثل نموذج بحث يُظهر النتائج في نفس الصفحة.</p>
+      </div>
+
+      <div class="response-card">
+        <span class="r-icon">➡️</span>
+        <h4>إعادة التوجيه</h4>
+        <p>ينقل المستخدم إلى صفحة أخرى — مثل صفحة "شكراً على تسجيلك!" بعد نموذج إنشاء حساب.</p>
+      </div>
+
+      <div class="response-card">
+        <span class="r-icon">❌</span>
+        <h4>رسالة خطأ</h4>
+        <p>يُعيد الخادم الصفحة مع رسائل خطأ توضح ما هو ناقص أو خاطئ في البيانات المُرسَلة.</p>
+      </div>
+
+      <div class="response-card">
+        <span class="r-icon">📊</span>
+        <h4>بيانات JSON</h4>
+        <p>في التطبيقات الحديثة (AJAX)، يُرجع الخادم JSON يعالجه JavaScript ويُحدّث الصفحة دون تحميل كامل.</p>
+      </div>
+
+      <div class="response-card">
+        <span class="r-icon">📧</span>
+        <h4>إرسال بريد إلكتروني</h4>
+        <p>يُعالج الخادم النموذج بصمت ويُرسل إيميلاً للمستخدم أو للمشرف كتأكيد.</p>
+      </div>
+
+      <div class="response-card">
+        <span class="r-icon">💾</span>
+        <h4>حفظ في قاعدة البيانات</h4>
+        <p>يُخزّن الخادم البيانات في قاعدة بيانات، مثل حفظ طلب شراء أو تعليق مستخدم.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 6 — TARGET Values
+  ═══════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;">
+
+    <div class="section-header">
+      <span class="section-tag">تحديد موضع العرض</span>
+      <h2 class="section-title">خاصية target — أين تُعرض استجابة الخادم؟</h2>
+      <p class="section-desc">
+        تتحكم هذه الخاصية في النافذة أو الإطار الذي تظهر فيه استجابة الخادم.
+      </p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-label">HTML — مثال استخدام target</span>
+        <button class="code-copy">نسخ</button>
+      </div>
+      <pre><span class="cmt">&lt;!-- فتح الاستجابة في نافذة جديدة --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/mailinglist.php</span><span class="pun">"</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"</span> <span class="atr">target</span><span class="pun">="</span><span class="val">_blank</span><span class="pun">"&gt;</span>
+  ...
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span>
+
+<span class="cmt">&lt;!-- عرض الاستجابة في iframe باسم "resultFrame" --&gt;</span>
+<span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/process.php</span><span class="pun">"</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"</span> <span class="atr">target</span><span class="pun">="</span><span class="val">resultFrame</span><span class="pun">"&gt;</span>
+  ...
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span>
+<span class="pun">&lt;</span><span class="tag">iframe</span> <span class="atr">name</span><span class="pun">="</span><span class="val">resultFrame</span><span class="pun">"</span> <span class="atr">style</span><span class="pun">="</span><span class="val">width:100%;height:300px;</span><span class="pun">"&gt;&lt;/</span><span class="tag">iframe</span><span class="pun">&gt;</span></pre>
+    </div>
+
+    <div class="table-wrapper" style="margin-top:1.5rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>القيمة</th>
+            <th>المعنى</th>
+            <th>متى تُستخدم؟</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>_self</td>
+            <td style="color:var(--text-secondary);">نفس النافذة / الإطار الحالي (القيمة الافتراضية)</td>
+            <td style="color:var(--text-secondary);font-size:0.85rem;">الاستخدام العادي لمعظم النماذج</td>
+          </tr>
+          <tr>
+            <td>_blank</td>
+            <td style="color:var(--text-secondary);">نافذة أو تبويب جديد</td>
+            <td style="color:var(--text-secondary);font-size:0.85rem;">نتائج طلبات أو ملفات PDF</td>
+          </tr>
+          <tr>
+            <td>_parent</td>
+            <td style="color:var(--text-secondary);">الإطار الأب (parent frame)</td>
+            <td style="color:var(--text-secondary);font-size:0.85rem;">نماذج داخل frames متداخلة</td>
+          </tr>
+          <tr>
+            <td>_top</td>
+            <td style="color:var(--text-secondary);">النافذة الكاملة (يكسر الإطارات)</td>
+            <td style="color:var(--text-secondary);font-size:0.85rem;">الخروج من frameset</td>
+          </tr>
+          <tr>
+            <td>framename</td>
+            <td style="color:var(--text-secondary);">إطار iframe محدد باسمه</td>
+            <td style="color:var(--text-secondary);font-size:0.85rem;">عرض النتيجة جانب النموذج</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 7 — Real World Example
+  ═══════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;">
+
+    <div class="section-header">
+      <span class="section-tag">مثال كامل</span>
+      <h2 class="section-title">تتبع بيانات نموذج تسجيل — من البداية للنهاية</h2>
+      <p class="section-desc">
+        لنأخذ نموذج إضافة إلى قائمة بريدية ونتتبع رحلة بياناته خطوةً بخطوة.
+      </p>
+    </div>
+
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">خطوة ١</span>
+        <h2>HTML النموذج في الصفحة</h2>
+      </div>
+      <div class="element-body">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">HTML</span>
+            <button class="code-copy">نسخ</button>
+          </div>
+          <pre><span class="pun">&lt;</span><span class="tag">form</span> <span class="atr">action</span><span class="pun">="</span><span class="val">/mailinglist.php</span><span class="pun">"</span> <span class="atr">method</span><span class="pun">="</span><span class="val">post</span><span class="pun">"&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">username</span><span class="pun">"&gt;</span>الاسم:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">text</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">username</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">username</span><span class="pun">"&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">label</span> <span class="atr">for</span><span class="pun">="</span><span class="val">email</span><span class="pun">"&gt;</span>البريد الإلكتروني:<span class="pun">&lt;/</span><span class="tag">label</span><span class="pun">&gt;</span>
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">id</span><span class="pun">="</span><span class="val">email</span><span class="pun">"</span> <span class="atr">name</span><span class="pun">="</span><span class="val">email</span><span class="pun">"&gt;</span>
+
+  <span class="pun">&lt;</span><span class="tag">input</span> <span class="atr">type</span><span class="pun">="</span><span class="val">submit</span><span class="pun">"</span> <span class="atr">value</span><span class="pun">="</span><span class="val">اشترك الآن</span><span class="pun">"&gt;</span>
+<span class="pun">&lt;/</span><span class="tag">form</span><span class="pun">&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">خطوة ٢</span>
+        <h2>المستخدم يملأ النموذج</h2>
+      </div>
+      <div class="element-body">
+        <p>يكتب المستخدم بياناته في الحقلين:</p>
+        <div class="packet-demo" style="margin:0;">
+          <div class="packet-line">
+            <span class="packet-key">username:</span>
+            <span class="packet-val">Sally Strongarm</span>
+          </div>
+          <div class="packet-line">
+            <span class="packet-key">email:</span>
+            <span class="packet-val">strongarm@example.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">خطوة ٣</span>
+        <h2>المتصفح يُشفّر ويُرسل</h2>
+      </div>
+      <div class="element-body">
+        <p>يُشفّر المتصفح البيانات ويُرسلها كـ POST request إلى <code>/mailinglist.php</code>:</p>
+        <div class="packet-demo" style="margin:0;">
+          <div class="packet-line">
+            <span class="packet-key">POST /mailinglist.php HTTP/1.1</span>
+          </div>
+          <div class="packet-line">
+            <span class="packet-key">Content-Type:</span>
+            <span class="packet-val"> application/x-www-form-urlencoded</span>
+          </div>
+          <div class="packet-line" style="margin-top:0.5rem;">
+            <span class="packet-key">[Body]</span>
+            <span class="packet-val"> username=Sally%20Strongarm&amp;email=strongarm%40example.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">خطوة ٤-٥</span>
+        <h2>الخادم يعالج ويُرجع استجابة</h2>
+      </div>
+      <div class="element-body">
+        <p>ملف <code>mailinglist.php</code> يستقبل البيانات، يتحقق منها، يُضيف الإيميل إلى قاعدة البيانات، ثم يُعيد HTML:</p>
+        <div class="code-block" style="margin:0;">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-label">PHP — معالجة بسيطة</span>
+          </div>
+          <pre><span class="cmt">// استقبال البيانات</span>
+<span class="val">$username</span> <span class="pun">=</span> $_POST[<span class="str">'username'</span>];
+<span class="val">$email</span>    <span class="pun">=</span> $_POST[<span class="str">'email'</span>];
+
+<span class="cmt">// التحقق والحفظ في قاعدة البيانات</span>
+<span class="kw">if</span> (filter_var(<span class="val">$email</span>, FILTER_VALIDATE_EMAIL)) {
+  <span class="cmt">// حفظ في قاعدة البيانات...</span>
+  <span class="kw">echo</span> <span class="str">"&lt;p&gt;شكراً {$username}! تم تسجيلك.&lt;/p&gt;"</span>;
+} <span class="kw">else</span> {
+  <span class="kw">echo</span> <span class="str">"&lt;p&gt;خطأ: البريد الإلكتروني غير صحيح.&lt;/p&gt;"</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="element-block">
+      <div class="element-header">
+        <span class="element-tag-badge">خطوة ٦</span>
+        <h2>المتصفح يعرض الاستجابة</h2>
+      </div>
+      <div class="element-body">
+        <p>يستقبل المتصفح HTML الاستجابة ويعرضه للمستخدم حسب قيمة <code>target</code>:</p>
+        <div class="result-preview" style="border-radius:var(--radius);border:1px solid var(--border);">
+          <p style="font-family:Arial;font-size:15px;color:#1a7f3c;padding:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:6px;">
+            ✅ شكراً Sally Strongarm! تم تسجيلك في القائمة البريدية بنجاح.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       Summary Key Points
+  ═══════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;padding-bottom:2rem;">
+    <div class="section-header">
+      <span class="section-tag">ملخص</span>
+      <h2 class="section-title">النقاط الرئيسية</h2>
+    </div>
+
+    <div class="grid-auto">
+      <div class="card">
+        <div class="card-icon cyan">📋</div>
+        <h3>النموذج جزءان</h3>
+        <p>HTML للعرض على المتصفح + سكريبت على الخادم للمعالجة. بدون الجزء الثاني النموذج لا يعمل.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">🔐</div>
+        <h3>GET للقراءة، POST للكتابة</h3>
+        <p>استخدم GET للاستعلامات والبحث، واستخدم POST لإرسال بيانات حساسة أو تغيير حالة الخادم.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">🔤</div>
+        <h3>التشفير تلقائي</h3>
+        <p>المتصفح يشفّر البيانات تلقائياً قبل الإرسال. المسافات تصبح <code>%20</code> وعلامة @ تصبح <code>%40</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon orange">🎯</div>
+        <h3>target يتحكم في العرض</h3>
+        <p>استخدم <code>_self</code> للتوجيه العادي و<code>_blank</code> لفتح الاستجابة في تبويب جديد.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Page Navigation -->
+  <section class="section" style="padding-top:0;padding-bottom:5rem;">
+    <div class="page-nav-footer">
+      <a href="input-types.html" class="page-nav-link">← الدرس السابق: أنواع الـ input</a>
+      <a href="interactive.html" class="page-nav-link">الدرس التالي: الأمثلة التفاعلية →</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>دليل تعليمي لـ HTML Forms | مستند إلى كتاب <em>Web Pages Analysis and Design</em></p>
+  </footer>
+
+</div><!-- .page-wrapper -->
+
+<script src="script.js"></script>
+<script>
+/* ════════════════════════════════════════
+   data-flow.html  — Page-Specific Scripts
+═════════════════════════════════════════ */
+
+/* ── Animated Step Tracker ── */
+(function() {
+  const stages = document.querySelectorAll('.stage-node');
+  const logEl  = document.getElementById('animLog');
+  const counter = document.getElementById('stepCounter');
+  let currentStep = 0;
+  let animTimer   = null;
+
+  const stepData = [
+    {
+      title: 'الخطوة 1: فتح الصفحة',
+      text:  'المتصفح يُحمّل ملف HTML ويقرأ عناصر النموذج، ثم يُحوّلها إلى واجهة بصرية يراها المستخدم.'
+    },
+    {
+      title: 'الخطوة 2: إدخال البيانات',
+      text:  'المستخدم يملأ الحقول المطلوبة ويضغط زر Submit. قد يُجري المتصفح تحققاً أوّلياً من صحة البيانات.'
+    },
+    {
+      title: 'الخطوة 3: الإرسال إلى الخادم',
+      text:  'المتصفح يجمع بيانات الحقول، يُشفّرها (URL encoding)، ثم يُرسلها إلى عنوان الـ action باستخدام GET أو POST.'
+    },
+    {
+      title: 'الخطوة 4: معالجة البيانات',
+      text:  'الخادم يستقبل البيانات ويُمررها إلى السكريبت (PHP/Node/Python…). قد يتفاعل مع قاعدة البيانات أو يُرسل بريداً إلكترونياً.'
+    },
+    {
+      title: 'الخطوة 5: إنشاء الاستجابة',
+      text:  'السكريبت يُنشئ استجابةً مناسبة: صفحة نجاح، رسالة خطأ، بيانات JSON، أو إعادة توجيه.'
+    },
+    {
+      title: 'الخطوة 6: عرض النتيجة',
+      text:  'الخادم يُرسل الاستجابة للمتصفح الذي يعرضها للمستخدم في الإطار المحدد بخاصية target.'
+    }
+  ];
+
+  function activateStep(n) {
+    stages.forEach((s, i) => {
+      s.classList.remove('active', 'done');
+      if (i < n)  s.classList.add('done');
+      if (i === n) s.classList.add('active');
+    });
+    const d = stepData[n];
+    logEl.innerHTML = `<span class="log-step">${d.title}</span><br>${d.text}`;
+    counter.textContent = `${n + 1} / ${stepData.length}`;
+  }
+
+  function reset() {
+    clearInterval(animTimer);
+    currentStep = 0;
+    stages.forEach(s => s.classList.remove('active', 'done'));
+    logEl.innerHTML = '<span style="color:var(--text-muted);">اضغط "ابدأ التتبع" لمشاهدة رحلة البيانات خطوةً بخطوة...</span>';
+    counter.textContent = '';
+  }
+
+  document.getElementById('startFlowAnim').addEventListener('click', function() {
+    clearInterval(animTimer);
+    currentStep = 0;
+    activateStep(currentStep);
+
+    animTimer = setInterval(() => {
+      currentStep++;
+      if (currentStep < stepData.length) {
+        activateStep(currentStep);
+      } else {
+        clearInterval(animTimer);
+        counter.textContent = '✅ اكتملت الرحلة!';
+      }
+    }, 2000);
+  });
+
+  document.getElementById('resetFlowAnim').addEventListener('click', reset);
+})();
+
+/* ── Live URL Encoder ── */
+(function() {
+  const fields = [
+    { el: document.getElementById('liveField1'), name: 'username' },
+    { el: document.getElementById('liveField2'), name: 'email'    },
+    { el: document.getElementById('liveField3'), name: 'city'     },
+    { el: document.getElementById('liveField4'), name: 'age'      },
+  ];
+  const resultEl = document.getElementById('liveUrlResult');
+  if (!resultEl) return;
+
+  function buildUrl() {
+    const base   = 'https://example.com/submit.php';
+    const params = fields
+      .filter(f => f.el && f.el.value.trim())
+      .map(f => {
+        const k = encodeURIComponent(f.name);
+        const v = encodeURIComponent(f.el.value.trim());
+        return { k, v };
+      });
+
+    if (!params.length) {
+      resultEl.innerHTML = `<span class="url-base">${base}</span>`;
+      return;
+    }
+
+    let html = `<span class="url-base">${base}</span><span class="url-sep">?</span>`;
+    params.forEach((p, i) => {
+      if (i > 0) html += `<span class="url-amp">&amp;</span>`;
+      html += `<span class="url-key">${p.k}</span><span class="url-eq">=</span><span class="url-val">${p.v}</span>`;
+    });
+    resultEl.innerHTML = html;
+  }
+
+  fields.forEach(f => {
+    if (f.el) f.el.addEventListener('input', buildUrl);
+  });
+
+  buildUrl(); // init
+})();
+</script>
+</body>
+</html>
